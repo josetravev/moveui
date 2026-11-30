@@ -1,6 +1,7 @@
-node_modules
-node_modules.nosync
-.next
-.next.nosync
-brand
-docs
+/node_modules
+/node_modules.nosync
+/.next
+/.next.nosync
+/brand
+/docs
+/CLAUDE.md
