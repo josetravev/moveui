@@ -68,8 +68,12 @@
   40%, 100% { opacity: 0.2; }
 }
 
-/* Floodlight sweep: a light band crosses the label every three beats */
+/* Floodlight sweep: a light band crosses the label every three beats.
+   The text is painted through its background (background-clip: text), so the box has to reach the
+   descenders of g, p, y: padding gives the room, the negative margin keeps the layout the same. */
 .ml-dribble__label {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
   color: transparent;
   background: linear-gradient(100deg, var(--ml-fg-muted) 35%, var(--ml-fg) 50%, var(--ml-fg-muted) 65%) 100% 0 / 300% 100%;
   background-clip: text;
