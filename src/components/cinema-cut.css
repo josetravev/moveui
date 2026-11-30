@@ -1,0 +1,28 @@
+/*
+  Cinema cut between pages. Out: the screen fades to black on --ml-dur-base, easing in (the scene ends).
+  The page changes in the dark, a 90ms hold. In: the black lifts on --ml-dur-travel, easing out.
+  Always black, in light and dark mode, like a film. Reduced motion: no curtain, pages change at once.
+*/
+.ml-cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.ml-cinema[data-phase="out"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--ml-dur-base) cubic-bezier(0.55, 0, 0.75, 0.2);
+}
+.ml-cinema[data-phase="in"] {
+  opacity: 0;
+  visibility: visible;
+  transition: opacity var(--ml-dur-travel) var(--ml-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-cinema { display: none; }
+}

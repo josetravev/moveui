@@ -4,6 +4,7 @@ import "./globals.css";
 import { RollingBall } from "@/registry/rolling-ball/rolling-ball";
 import { TopBar } from "@/components/top-bar";
 import { BackToTop } from "@/components/back-to-top";
+import { CinemaCut } from "@/components/cinema-cut";
 import { themeScript } from "@/components/theme-script";
 import "@/styles/theme.css";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="system" suppressHydrationWarning className={`${geistMono.variable} h-full antialiased`}>
+    <html lang="en" data-theme="system" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geistMono.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <BackToTop />
         <RollingBall />
+        <CinemaCut />
       </body>
     </html>
   );

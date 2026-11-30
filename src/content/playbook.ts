@@ -35,3 +35,42 @@ export const PLAYBOOK: Record<string, Play> = {
 
 /** Sport transitions in the works. Shown in the sidebar as "Soon" and in "Next on the pitch". */
 export const NEXT: ({ slug: string; name: string } & Play)[] = [];
+
+/**
+ * The groups of the library, in order. `short` sits under the name in the sidebar, `about` heads the
+ * group in the grid. Plain words: what the group is for in a product, not how it moves.
+ */
+export type Group = { name: string; short: string; about: string };
+
+export const GROUPS: Group[] = [
+  {
+    name: "Essential",
+    short: "Buttons, tabs, lists, toasts.",
+    about: "The everyday parts of an interface. Buttons, tabs, lists, toasts and accordions, each with a bit of weight.",
+  },
+  {
+    name: "Agents",
+    short: "AI thinking, steps and progress.",
+    about: "For AI agents and long tasks. Show that work is happening, what the agent is thinking, and how each step went.",
+  },
+  {
+    name: "Effects",
+    short: "Backgrounds, cursor, showpieces.",
+    about: "The showpieces. A hero background, a cursor, a call to action and a card that floats, to give a page its mood.",
+  },
+  {
+    name: "Text",
+    short: "Numbers and words in motion.",
+    about: "Type in motion. Numbers and words that roll into place, like a stadium scoreboard.",
+  },
+  {
+    name: "Surfaces",
+    short: "Menus, modals, drawers, banners.",
+    about: "Things that open, close and move over the page. Dropdowns, popovers, tooltips, modals, drawers, banners and steps.",
+  },
+  {
+    name: "3D",
+    short: "Depth and real physics.",
+    about: "Pieces with depth and real physics.",
+  },
+];

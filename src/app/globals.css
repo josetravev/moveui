@@ -219,6 +219,27 @@ body {
   text-transform: uppercase;
 }
 .ml-side__head span { color: var(--ml-fg-muted); font-weight: 400; }
+.ml-side__head { margin-bottom: 0.2rem; }
+.ml-side__about { margin-bottom: 0.6rem; font-size: 0.75rem; line-height: 1.35; color: var(--ml-fg-muted); }
+
+/* Library groups: each opens with its name, count and a one-line explanation on a hairline. */
+.ml-group + .ml-group { margin-top: 4rem; }
+.ml-group__head {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ml-line);
+}
+.ml-group__head h3 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ml-group__head h3 span { color: var(--ml-fg-muted); font-weight: 400; }
+.ml-group__head p { max-width: 38rem; font-size: 0.9375rem; line-height: 1.4; color: var(--ml-fg-muted); text-wrap: pretty; }
 .ml-side ul { display: grid; gap: 0.15rem; }
 .ml-side a,
 .ml-side__soon {
@@ -291,3 +312,9 @@ body {
 .ml-hero__cta,
 .ml-manifesto__title,
 .ml-manifesto__list h3 { letter-spacing: var(--ml-tracking-display); }
+
+/* In-page links (Browse, back to top) glide instead of jumping. data-scroll-behavior on <html> tells
+   Next to keep route changes instant, so a new page still opens at the top. Reduced motion: jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

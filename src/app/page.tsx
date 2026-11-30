@@ -2,7 +2,7 @@ import { Press } from "@/registry/press/press";
 import { LiquidTabs } from "@/registry/liquid-tabs/liquid-tabs";
 import { Sidebar, type NavItem } from "@/components/sidebar";
 import { Hero } from "@/components/hero";
-import { PLAYBOOK, NEXT } from "@/content/playbook";
+import { PLAYBOOK, NEXT, GROUPS } from "@/content/playbook";
 import { HalfTimeAccordion } from "@/registry/half-time-accordion/half-time-accordion";
 import { KickOff } from "@/registry/kick-off/kick-off";
 import { DropDemo, PopDemo, WhistleDemo, HeaderDemo, SidelineDemo, HuddleDemo } from "@/components/previews/surface-demos";
@@ -155,15 +155,24 @@ export default function Home() {
           <h2 className="font-bold uppercase">The library</h2>
           <span className="text-muted">{items.length} items</span>
         </div>
+        {GROUPS.map((group) => {
+          const list = items.filter((i) => i.category === group.name);
+          if (!list.length) return null;
+          const id = `group-${group.name.toLowerCase()}`;
+          return (
+        <section key={group.name} aria-labelledby={id} className="ml-group">
+          <header className="ml-group__head">
+            <h3 id={id}>{group.name} <span>{list.length}</span></h3>
+            <p>{group.about}</p>
+          </header>
         <div className="grid gap-x-3 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((item) => (
+          {list.map((item) => (
             <article key={item.slug} id={item.slug} className="scroll-mt-20">
               <div className="grid aspect-square place-items-center rounded-[var(--ml-radius)] bg-surface">
                 {item.preview}
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-4 text-sm">
-                <h3 className="font-medium">{item.name}</h3>
-                <span className="text-muted">{item.category}</span>
+                <h4 className="font-medium">{item.name}</h4>
               </div>
               {PLAYBOOK[item.slug] && (
                 <dl className="ml-play">
@@ -179,6 +188,9 @@ export default function Home() {
             </article>
           ))}
         </div>
+        </section>
+          );
+        })}
 
         {NEXT.length > 0 && (
         <section aria-labelledby="next" className="ml-next">

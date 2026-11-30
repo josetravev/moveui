@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import "./sidebar.css";
+import { GROUPS } from "@/content/playbook";
 
 export type NavItem = { slug: string; name: string; category: string; soon?: boolean };
 
-const CATEGORIES = ["Essential", "Agents", "Effects", "Text", "Surfaces", "3D"];
 
 /**
  * Library sidebar. Items grouped by category; live items link to their card, planned ones show "Soon".
@@ -31,15 +31,16 @@ export function Sidebar({ items }: { items: NavItem[] }) {
     return () => io.disconnect();
   }, [items]);
 
-  const groups = CATEGORIES.map((c) => ({ c, list: items.filter((i) => i.category === c) })).filter((g) => g.list.length);
+  const groups = GROUPS.map((g) => ({ c: g.name, short: g.short, list: items.filter((i) => i.category === g.name) })).filter((g) => g.list.length);
 
   const list = (
     <div className="ml-side__groups">
-      {groups.map(({ c, list }) => (
+      {groups.map(({ c, short, list }) => (
         <div key={c}>
           <h3 className="ml-side__head">
             {c} <span>{list.filter((i) => !i.soon).length}</span>
           </h3>
+          <p className="ml-side__about">{short}</p>
           <ul>
             {list.map((i) =>
               i.soon ? (
