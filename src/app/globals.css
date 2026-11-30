@@ -288,5 +288,6 @@ body {
 
 /* Caps titles: tighter tracking that scales with the size */
 .ml-hero__title,
+.ml-hero__cta,
 .ml-manifesto__title,
 .ml-manifesto__list h3 { letter-spacing: var(--ml-tracking-display); }
