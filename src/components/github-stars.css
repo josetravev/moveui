@@ -1,0 +1,53 @@
+/*
+  GitHub widget: same 34px height and 1px line as the theme switch. Mark | star + count.
+  The count slot has a fixed min width, so the number arriving never moves the bar.
+  It fades in on --ml-dur-quick; reduced motion keeps the fade short through the tokens.
+  Under 40rem only the mark shows.
+*/
+.ml-gh {
+  display: inline-flex;
+  align-items: stretch;
+  height: 34px;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius-control);
+  color: var(--ml-fg);
+  text-decoration: none !important;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1;
+  transition: border-color var(--ml-dur-quick) var(--ml-ease-out), background-color var(--ml-dur-quick) var(--ml-ease-out);
+}
+.ml-gh:hover { border-color: var(--ml-fg-muted); background: var(--ml-surface); }
+.ml-gh:active .ml-gh__mark { transform: scale(0.92); }
+.ml-gh:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+
+.ml-gh__mark {
+  align-self: center;
+  margin: 0 0.55rem;
+  transition: transform var(--ml-dur-tap) var(--ml-ease-out);
+}
+.ml-gh__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: calc(4ch + 12px + 0.35rem);
+  padding: 0 0.6rem;
+  border-left: 1px solid var(--ml-line);
+  color: var(--ml-fg-muted);
+}
+.ml-gh__count[data-ready] { color: var(--ml-fg); }
+.ml-gh__count[data-ready] span { animation: ml-gh-in var(--ml-dur-quick) var(--ml-ease-out) both; }
+@keyframes ml-gh-in { from { opacity: 0; } }
+
+@media (max-width: 39.999rem) {
+  .ml-gh { width: 34px; justify-content: center; }
+  .ml-gh__mark { margin: 0; }
+  .ml-gh__count { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-gh__count[data-ready] span { animation: none; }
+}
+/* Narrow bar: logo, GitHub, theme switch and burger have to share 320px, so the end group packs tighter. */
+@media (max-width: 39.999rem) {
+  .ml-bar__end { gap: 0.5rem; }
+}

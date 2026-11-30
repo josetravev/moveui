@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { GitHubStars } from "@/components/github-stars";
 import "./top-bar.css";
 
 const LINKS = [
@@ -56,6 +57,7 @@ export function TopBar() {
           </Link>
         ))}
       </nav>
+      <GitHubStars />
       <ThemeSwitch />
 
       <button
