@@ -1,0 +1,58 @@
+/*
+  Liquid tabs: the highlight is a drop. Its two edges are separate springs.
+  The edge moving toward the target is stiff, the trailing edge is soft,
+  so the drop stretches out, then pulls its tail in. It squashes slightly while stretched.
+  Reduced motion: the drop jumps to the selected tab.
+*/
+.ml-liquid {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--ml-radius-control);
+  background: var(--ml-bg);
+  border: 1px solid var(--ml-fg);
+  isolation: isolate;
+}
+
+.ml-liquid__drop {
+  position: absolute;
+  inset-block: 4px;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--ml-radius-control);
+  background: var(--ml-ink);
+  transform-origin: left center;
+  will-change: transform, width;
+  opacity: 0;
+}
+
+.ml-liquid__tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0.6em 1.1em;
+  border-radius: var(--ml-radius-control);
+  color: var(--ml-fg-muted);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: var(--ml-tracking);
+  text-transform: uppercase;
+  transition: color var(--ml-dur-quick) var(--ml-ease-out);
+}
+
+.ml-liquid__tab:hover {
+  color: var(--ml-fg);
+}
+
+.ml-liquid__tab[aria-selected="true"] {
+  color: var(--ml-ink-fg);
+}
+
+.ml-liquid__tab:focus-visible {
+  outline: 2px solid var(--ml-focus);
+  outline-offset: 2px;
+}

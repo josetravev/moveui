@@ -1,0 +1,26 @@
+/*
+  Spring trail. Lead highlight: spring 380 / 26 (--ml-trail-*), one small overshoot.
+  Three ghosts on softer springs (190, 110, 65) fade out as they catch up.
+  Reduced motion and touch: one highlight that jumps, no trail.
+*/
+.ml-trail {
+  --ml-trail-stiffness: 380;
+  --ml-trail-damping: 26;
+  position: relative;
+  isolation: isolate;
+}
+.ml-trail__hl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface-2);
+  pointer-events: none;
+  will-change: transform;
+}
+.ml-trail__hl:not(.ml-trail__ghost) { background: var(--ml-ink); }
+.ml-trail [data-hot] { color: var(--ml-ink-fg); }

@@ -1,0 +1,31 @@
+/*
+  Dive (swimming): goes in head first and comes up. For content that expands.
+  Markup: .ml-dive > .ml-dive__pool > children (give each child --i for the stagger).
+  Set [data-open] on .ml-dive: the pool opens (--ml-dur-travel), each child enters from above, sinks a
+  little past its place and comes back up to rest. Closing is quick and flat (--ml-dur-exit).
+  Reduced motion: opens without the dive, children fade.
+*/
+.ml-dive {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ml-dur-exit) var(--ml-ease-out);
+}
+.ml-dive[data-open] { grid-template-rows: 1fr; transition-duration: var(--ml-dur-travel); }
+.ml-dive__pool { min-height: 0; overflow: hidden; }
+.ml-dive__pool > * { opacity: 0; transition: opacity var(--ml-dur-exit) var(--ml-ease-out); }
+.ml-dive[data-open] .ml-dive__pool > * {
+  opacity: 1;
+  animation: ml-dive-in var(--ml-dur-travel) both;
+  animation-delay: calc(var(--i, 0) * var(--ml-stagger) * 2);
+}
+@keyframes ml-dive-in {
+  /* head first, from above the surface */
+  0% { opacity: 0; transform: translateY(-16px) scaleY(1.04); transform-origin: 50% 0; animation-timing-function: cubic-bezier(0.45, 0, 0.8, 0.5); }
+  /* under: a little past its place */
+  48% { opacity: 1; transform: translateY(5px) scaleY(0.98); animation-timing-function: var(--ml-ease-out); }
+  /* and up for air */
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ml-dive-in { from { opacity: 0; } to { opacity: 1; } }
+}

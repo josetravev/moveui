@@ -1,0 +1,2 @@
+/* Hero height: three quarters of the screen, so the library peeks in below it. */
+header.ml-hero { min-height: 75svh; }

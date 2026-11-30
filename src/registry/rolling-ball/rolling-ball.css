@@ -1,0 +1,77 @@
+/*
+  Rolling ball: a chrome football that replaces the pointer.
+  Three layers: the chrome base and the lamp light stay fixed, only the seams (the skin) turn,
+  so it reads as a 3D ball rolling under a light.
+  Fine pointers only. Reduced motion: follows the pointer directly, no roll, no spring.
+*/
+html.ml-has-ball,
+html.ml-has-ball * {
+  cursor: none !important;
+}
+
+.ml-ball {
+  position: fixed;
+  inset: 0 auto auto 0;
+  /* it is a manual popover (to sit in the top layer above dialogs): undo the popover defaults */
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  z-index: 1000;
+  width: var(--ml-ball-size);
+  height: var(--ml-ball-size);
+  margin: calc(var(--ml-ball-size) / -2) 0 0 calc(var(--ml-ball-size) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  filter: drop-shadow(0 6px 8px oklch(0 0 0 / 0.28)) drop-shadow(0 1px 1px oklch(0 0 0 / 0.2));
+  transition: opacity var(--ml-dur-quick) var(--ml-ease-out);
+}
+
+/* The chrome ball itself, shared by the pointer and the logo mark */
+.ml-chrome {
+  border-radius: 50%;
+  /* Chrome: cold reflections banded around the sphere, darker toward the rim */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 55%, oklch(0.25 0 0 / 0.45) 100%),
+    conic-gradient(from 200deg at 45% 40%,
+      oklch(0.97 0 0), oklch(0.62 0.01 260), oklch(0.93 0 0), oklch(0.45 0.01 260),
+      oklch(0.88 0 0), oklch(0.7 0.01 260), oklch(0.97 0 0));
+}
+
+.ml-ball[data-on] {
+  opacity: 1;
+}
+
+.ml-chrome__skin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.ml-chrome__skin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The lamp: a fixed highlight top-left */
+.ml-chrome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, oklch(1 0 0 / 0.7), transparent 38%);
+}
+
+/* Over something clickable: it stays solid chrome and grows (in JS), with a brighter lamp,
+   so the pointer state is the ball catching the light, never a native hand. */
+.ml-ball[data-hot] {
+  opacity: 1;
+}
+.ml-ball.ml-chrome[data-hot]::after {
+  background: radial-gradient(circle at 34% 28%, oklch(1 0 0 / 0.95), transparent 44%);
+}

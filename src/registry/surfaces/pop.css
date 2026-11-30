@@ -1,0 +1,34 @@
+/*
+  Pop: the surface grows out of its trigger with a little weight. For popovers and context menus.
+  Enter: --ml-dur-base with --ml-ease-settle (one small overshoot). Exit: --ml-dur-exit, straight back in.
+  Works on a native [popover] or [data-open]. --ml-origin = the corner nearest the trigger.
+  Reduced motion: opacity only.
+*/
+.ml-pop {
+  --_from: scale(0.88);
+  transform-origin: var(--ml-origin, top left);
+  opacity: 0;
+  transform: var(--_from);
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    transform var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+.ml-pop:popover-open,
+.ml-pop[data-open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--ml-dur-tap) var(--ml-ease-out),
+    transform var(--ml-dur-base) var(--ml-ease-settle),
+    overlay var(--ml-dur-base) allow-discrete,
+    display var(--ml-dur-base) allow-discrete;
+}
+@starting-style {
+  .ml-pop:popover-open,
+  .ml-pop[data-open] { opacity: 0; transform: var(--_from); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-pop { --_from: none; }
+}

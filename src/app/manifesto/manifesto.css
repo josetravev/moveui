@@ -1,0 +1,28 @@
+/* Manifesto: the descriptions sit at 80% of the text colour, so the titles lead. */
+.ml-manifesto__list li > p { color: color-mix(in oklch, var(--ml-fg) 80%, transparent); }
+
+/* The intro in chrome: the metal bands repeat on every line (1lh), and a sheen crosses once on load.
+   Plain text colour where background-clip: text is missing. Reduced motion: no sheen. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .ml-manifesto__lede p {
+    color: transparent;
+    background-image:
+      linear-gradient(105deg, transparent 42%, var(--ml-chrome-text-sheen) 50%, transparent 58%),
+      var(--ml-chrome-text);
+    background-size: 300% 100%, 100% 1lh;
+    background-position: 120% 0, 0 0;
+    background-repeat: no-repeat, repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ml-lede-sheen 1.8s var(--ml-ease-out) 0.5s both;
+  }
+  .ml-manifesto__lede p:nth-child(2) { animation-delay: 0.65s; }
+  .ml-manifesto__lede p:nth-child(3) { animation-delay: 0.8s; }
+}
+@keyframes ml-lede-sheen {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -20% 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-manifesto__lede p { animation: none; }
+}

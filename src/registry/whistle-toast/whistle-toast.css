@@ -1,0 +1,56 @@
+/*
+  Whistle toast. In: drops from above, lands with a small squash (--ml-impact-x / -y) and settles,
+  on --ml-dur-travel. Out: lifts and fades on --ml-dur-exit. New toasts arrive on top.
+  Reduced motion: the impact tokens go to 1 and durations shorten, so it simply fades in.
+*/
+.ml-toasts {
+  display: grid;
+  gap: 0.5rem;
+  width: min(20rem, 100%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ml-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-ink);
+  color: var(--ml-ink-fg);
+  transform-origin: 50% 100%;
+  animation: ml-toast-in var(--ml-dur-travel) linear both;
+}
+.ml-toast[data-leaving] {
+  animation: ml-toast-out var(--ml-dur-exit) var(--ml-ease-out) both;
+}
+.ml-toast__title { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+.ml-toast__body { font-size: 0.8125rem; opacity: 0.75; margin-top: 0.2rem; }
+.ml-toast__close {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0.25rem;
+  margin: -0.25rem -0.25rem 0 0;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.ml-toast__close:hover { opacity: 1; }
+.ml-toast__close:focus-visible { outline: 2px solid var(--ml-ink-fg); outline-offset: 1px; }
+
+/* Falls (ease-in, gravity), hits (squash), recovers (small stretch), settles. */
+@keyframes ml-toast-in {
+  0% { opacity: 0; transform: translateY(-18px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  45% { opacity: 1; transform: translateY(0) scale(var(--ml-impact-x), var(--ml-impact-y)); animation-timing-function: var(--ml-ease-out); }
+  70% { transform: translateY(-2px) scale(calc(2 - var(--ml-impact-x)), calc(2 - var(--ml-impact-y))); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ml-toast-out {
+  to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ml-toast-in { from { opacity: 0; } to { opacity: 1; } }
+}

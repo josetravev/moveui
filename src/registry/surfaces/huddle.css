@@ -1,0 +1,47 @@
+/*
+  Huddle: the menu opens and its items come in one after another, like a team taking positions.
+  For menus and command palettes. Items need --i (0, 1, 2...) in their style.
+  Enter: the surface fades in on --ml-dur-quick, each item rises on --ml-dur-base with --ml-ease-settle,
+  --ml-stagger apart. Exit: everything leaves together on --ml-dur-exit, no stagger.
+  Works on a native [popover] or [data-open]. Reduced motion: opacity only, no stagger.
+*/
+.ml-huddle {
+  opacity: 0;
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+.ml-huddle > * {
+  --_from: translateY(-6px);
+  opacity: 0;
+  transform: var(--_from);
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    transform var(--ml-dur-exit) var(--ml-ease-out);
+}
+.ml-huddle:popover-open,
+.ml-huddle[data-open] {
+  opacity: 1;
+  transition:
+    opacity var(--ml-dur-quick) var(--ml-ease-out),
+    overlay var(--ml-dur-base) allow-discrete,
+    display var(--ml-dur-base) allow-discrete;
+}
+.ml-huddle:popover-open > *,
+.ml-huddle[data-open] > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--ml-dur-quick) var(--ml-ease-out) calc(var(--i, 0) * var(--ml-stagger)),
+    transform var(--ml-dur-base) var(--ml-ease-settle) calc(var(--i, 0) * var(--ml-stagger));
+}
+@starting-style {
+  .ml-huddle:popover-open,
+  .ml-huddle[data-open] { opacity: 0; }
+  .ml-huddle:popover-open > *,
+  .ml-huddle[data-open] > * { opacity: 0; transform: var(--_from); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-huddle > * { --_from: none; }
+}

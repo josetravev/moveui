@@ -1,0 +1,44 @@
+/*
+  Scoreboard roll. Each digit strip slides to its value on --ml-dur-travel with --ml-ease-settle,
+  starting --ml-stagger-digit after the digit to its right. Reduced motion: tokens make it a quick swap.
+*/
+.ml-roll {
+  --ml-stagger-digit: 40ms;
+  --_h: 1.2em; /* each digit gets a little headroom, so tall bold glyphs are never cropped */
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.ml-roll__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ml-roll__board { display: inline-flex; }
+.ml-roll__digit {
+  display: inline-block;
+  height: var(--_h);
+  margin-block: calc((1em - var(--_h)) / 2); /* the headroom takes no extra space in the line */
+  /* Room at the sides too: with tight letter-spacing a glyph overhangs its box, and the edge mask
+     below would cut the overhang off. The negative margin keeps the layout exactly as before. */
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+  /* Clip only top and bottom: sideways the glyph may overhang (tight letter-spacing) */
+  overflow-x: visible;
+  overflow-y: clip;
+  /* the mask softens the top and bottom edge like a board window, only inside the headroom */
+  mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent);
+}
+.ml-roll__strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -1 * var(--_h)));
+  transition: transform var(--ml-dur-travel) var(--ml-ease-settle) calc(var(--n) * var(--ml-stagger-digit));
+}
+.ml-roll__strip > span { height: var(--_h); line-height: var(--_h); display: block; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .ml-roll { --ml-stagger-digit: 0ms; }
+}

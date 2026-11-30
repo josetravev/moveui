@@ -1,0 +1,10 @@
+/* Speed field: full bleed, 4:5 on phones, 16:9 from tablets up. */
+.ml-speed { margin: 2rem 0 0; }
+.ml-speed canvas { display: block; width: 100%; aspect-ratio: 4 / 5; background: #0b0c0e; }
+@media (min-width: 48rem) { .ml-speed canvas { aspect-ratio: 16 / 9; } }
+.ml-speed figcaption {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 1.25rem 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem; text-transform: uppercase; color: var(--ml-fg-muted);
+}

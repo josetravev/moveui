@@ -1,0 +1,91 @@
+/*
+  Kick-off. Ball flight: --ml-dur-flight on a curl (WAAPI). Impact: 1100ms on one clock. The net pockets the
+  ball for 230ms and springs back over 700ms; the ball then falls 330ms, bounces once and rolls out.
+  Label: pops in with --ml-ease-settle. The ball is set again with a quick drop-in.
+  Reduced motion: no flight, the label swaps.
+*/
+.ml-kickoff {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 14rem;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 1.5rem;
+}
+.ml-kickoff__goal {
+  justify-self: end;
+  width: min(46%, 11rem);
+  overflow: visible;
+}
+.ml-kickoff__frame { fill: none; stroke: var(--ml-ink); stroke-width: 3; stroke-linejoin: round; }
+.ml-kickoff__net { fill: none; stroke: var(--ml-fg-muted); stroke-width: 0.75; stroke-linejoin: round; opacity: 0.6; }
+
+.ml-kickoff__btn {
+  justify-self: start;
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1.2rem 0.6rem 0.6rem;
+  border-radius: var(--ml-radius-control);
+  background: var(--ml-ink);
+  color: var(--ml-ink-fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: visible;
+  transition: color var(--ml-dur-quick) var(--ml-ease-out), transform var(--ml-dur-tap) var(--ml-ease-out);
+}
+.ml-kickoff__btn:active { transform: scale(0.97); }
+/* Chrome on hover: the metal fades in under the label, a sheen crosses it once. */
+.ml-kickoff__btn { position: relative; isolation: isolate; }
+.ml-kickoff__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ml-chrome-sheen), var(--ml-chrome);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 115% 0, 0 0;
+  box-shadow: var(--ml-chrome-edge);
+  opacity: 0;
+  transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position 0s linear var(--ml-dur-quick);
+}
+.ml-kickoff__btn:hover { color: var(--ml-chrome-fg); }
+.ml-kickoff__btn:hover::before {
+  opacity: 1;
+  background-position: -15% 0, 0 0;
+  transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position var(--ml-dur-flight) var(--ml-ease-out);
+}
+.ml-kickoff__btn:active::before { opacity: 1; background: var(--ml-chrome-press); }
+.ml-kickoff__btn:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 3px; }
+.ml-kickoff__btn[aria-disabled="true"] { cursor: default; }
+
+.ml-kickoff__ball {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  z-index: 1;
+}
+.ml-kickoff[data-state="set"] .ml-kickoff__ball {
+  animation: ml-kick-set var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+.ml-kickoff__label { display: inline-block; min-width: 4.5em; }
+.ml-kickoff[data-state="scored"] .ml-kickoff__label {
+  animation: ml-kick-goal var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+
+@keyframes ml-kick-set { from { opacity: 0; transform: translateY(-10px) scale(0.6); } }
+@keyframes ml-kick-goal { from { opacity: 0; transform: scale(0.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-kickoff[data-state] .ml-kickoff__ball,
+  .ml-kickoff[data-state] .ml-kickoff__label { animation: none; }
+}

@@ -1,0 +1,41 @@
+/*
+  Relay. Out: runs off over --ml-dur-base, leaning forward (skew), easing in like a runner pulling away.
+  In: starts after 35% of that (the handover), comes in from the other side leaning, and straightens
+  with --ml-ease-settle over --ml-dur-travel. --dir is 1 going forward, -1 going back.
+  Baton: slides along the track with --ml-ease-settle, stretching a little while it moves.
+*/
+.ml-relay { display: grid; }
+.ml-relay__leg { grid-area: 1 / 1; min-width: 0; }
+.ml-relay__leg:focus { outline: none; }
+.ml-relay__leg[data-leaving] {
+  pointer-events: none;
+  animation: ml-relay-out var(--ml-dur-base) cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+.ml-relay__leg[data-entering] {
+  animation: ml-relay-in var(--ml-dur-travel) var(--ml-ease-settle) calc(var(--ml-dur-base) * 0.35) both;
+}
+@keyframes ml-relay-out {
+  to { opacity: 0; transform: translateX(calc(var(--dir) * -48px)) skewX(calc(var(--dir) * -6deg)); }
+}
+@keyframes ml-relay-in {
+  from { opacity: 0; transform: translateX(calc(var(--dir) * 48px)) skewX(calc(var(--dir) * -6deg)); }
+  40% { opacity: 1; }
+}
+
+.ml-baton { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; height: 4px; }
+.ml-baton span { border-radius: var(--ml-radius); background: var(--ml-line); transition: background-color var(--ml-dur-base) var(--ml-ease-out); }
+.ml-baton span[data-done] { background: var(--ml-fg-muted); }
+.ml-baton b {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: calc((100% - (var(--n) - 1) * 4px) / var(--n));
+  border-radius: var(--ml-radius);
+  background: var(--ml-ink);
+  transform: translateX(calc(var(--i) * (100% + 4px)));
+  transition: transform var(--ml-dur-travel) var(--ml-ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ml-relay-out { to { opacity: 0; } }
+  @keyframes ml-relay-in { from { opacity: 0; } }
+}

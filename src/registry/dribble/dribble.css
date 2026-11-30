@@ -1,0 +1,95 @@
+/*
+  Dribble. Everything runs on --ml-beat (500ms, 120bpm).
+  Dribble: the ball falls with gravity (ease-in), squashes on the floor, rises easing out.
+  Pass: the ball travels in a small arc between three marks and back.
+  Rondo: six marks, the ball goes round, one per sixth of two beats.
+  Label: a floodlight sweeps across it every three beats. New labels rise in with a settle.
+  The whole thing fades in after --ml-wait. Reduced motion: still ball, no sweep.
+*/
+.ml-dribble {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1;
+  animation: ml-dribble-show var(--ml-dur-quick) var(--ml-ease-out) var(--ml-wait) both;
+}
+@keyframes ml-dribble-show { from { opacity: 0; } }
+
+.ml-dribble__ball { position: relative; display: inline-block; width: 18px; height: 18px; flex: none; }
+.ml-dribble__ball b,
+.ml-dribble__ball i { position: absolute; display: block; border-radius: 50%; background: var(--ml-ink); }
+
+/* Dribble: one ball and its floor */
+[data-variant="dribble"] .ml-dribble__ball { border-bottom: 1.5px solid var(--ml-line); }
+[data-variant="dribble"] .ml-dribble__ball b {
+  width: 7px; height: 7px; left: 5.5px; bottom: 0;
+  transform-origin: 50% 100%;
+  animation: ml-dribble-bounce var(--ml-beat) infinite;
+}
+@keyframes ml-dribble-bounce {
+  0% { transform: translateY(-10px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  46% { transform: translateY(0) scale(1.35, 0.65); animation-timing-function: var(--ml-ease-out); }
+  56% { transform: translateY(-1px) scale(0.95, 1.08); animation-timing-function: var(--ml-ease-out); }
+  100% { transform: translateY(-10px); }
+}
+
+/* Pass: three marks, the ball moves between them in an arc */
+[data-variant="pass"] .ml-dribble__ball i { width: 3px; height: 3px; bottom: 3px; background: var(--ml-fg-muted); opacity: 0.6; }
+[data-variant="pass"] .ml-dribble__ball i:nth-child(1) { left: 0; }
+[data-variant="pass"] .ml-dribble__ball i:nth-child(2) { left: 7.5px; }
+[data-variant="pass"] .ml-dribble__ball i:nth-child(3) { left: 15px; }
+[data-variant="pass"] .ml-dribble__ball b {
+  width: 6px; height: 6px; left: -1.5px; bottom: 1.5px;
+  animation: ml-dribble-pass calc(var(--ml-beat) * 4) var(--ml-ease-kick) infinite;
+}
+@keyframes ml-dribble-pass {
+  0%, 8% { translate: 0 0; }
+  20% { translate: 3.75px -6px; }
+  25%, 33% { translate: 7.5px 0; }
+  45% { translate: 11.25px -6px; }
+  50%, 58% { translate: 15px 0; }
+  70% { translate: 11.25px -6px; }
+  75%, 83% { translate: 7.5px 0; }
+  95% { translate: 3.75px -6px; }
+  100% { translate: 0 0; }
+}
+
+/* Rondo: six marks round a circle, each lights as the ball reaches it */
+[data-variant="rondo"] .ml-dribble__ball i {
+  width: 4px; height: 4px; left: 7px; top: 7px;
+  transform: rotate(calc(var(--i) * 60deg)) translateY(-7px);
+  opacity: 0.2;
+  animation: ml-dribble-rondo calc(var(--ml-beat) * 2) linear infinite;
+  animation-delay: calc(var(--i) * var(--ml-beat) / 3 - var(--ml-beat) * 2);
+}
+@keyframes ml-dribble-rondo {
+  0% { opacity: 1; }
+  40%, 100% { opacity: 0.2; }
+}
+
+/* Floodlight sweep: a light band crosses the label every three beats */
+.ml-dribble__label {
+  color: transparent;
+  background: linear-gradient(100deg, var(--ml-fg-muted) 35%, var(--ml-fg) 50%, var(--ml-fg-muted) 65%) 100% 0 / 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation:
+    ml-dribble-sweep calc(var(--ml-beat) * 3) linear infinite,
+    ml-dribble-label var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+@keyframes ml-dribble-sweep { to { background-position: 0 0; } }
+@keyframes ml-dribble-label { from { opacity: 0; translate: 0 0.4em; } }
+
+.ml-dribble__time {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-dribble__ball b, .ml-dribble__ball i { animation: none !important; }
+  [data-variant="rondo"] .ml-dribble__ball i { opacity: 0.6; }
+  .ml-dribble__label { animation: none; color: var(--ml-fg-muted); background: none; }
+}

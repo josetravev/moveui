@@ -1,0 +1,54 @@
+/*
+  Sideline: the sheet slides in from the edge and runs a touch past its mark before settling.
+  For drawers and side sheets. Use on a native <dialog> opened with showModal().
+  Enter: --ml-dur-travel with --ml-ease-settle. Exit: --ml-dur-exit, straight out.
+  The sheet bleeds past the screen edge (--_bleed) so the overshoot never shows a gap.
+  Reduced motion: opacity only.
+*/
+.ml-sideline {
+  --_bleed: 40px;
+  --_from: translateX(100%);
+  transform: var(--_from);
+  transition:
+    transform var(--ml-dur-exit) var(--ml-ease-out),
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+/* Layout: pinned to the right edge, full height. dialog.* so a CSS reset or your own dialog styles can't undo it. */
+dialog.ml-sideline {
+  margin: 0 calc(var(--_bleed) * -1) 0 auto;
+  padding-right: var(--_bleed);
+  height: 100dvh;
+  max-height: none;
+}
+.ml-sideline[open] {
+  transform: none;
+  transition:
+    transform var(--ml-dur-travel) var(--ml-ease-settle),
+    opacity var(--ml-dur-quick) var(--ml-ease-out),
+    overlay var(--ml-dur-travel) allow-discrete,
+    display var(--ml-dur-travel) allow-discrete;
+}
+@starting-style {
+  .ml-sideline[open] { transform: var(--_from); }
+}
+.ml-sideline::backdrop {
+  background: oklch(0.2 0 0 / 0);
+  transition:
+    background-color var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+.ml-sideline[open]::backdrop {
+  background: oklch(0.2 0 0 / 0.3);
+  transition-duration: var(--ml-dur-base);
+}
+@starting-style {
+  .ml-sideline[open]::backdrop { background: oklch(0.2 0 0 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-sideline { --_from: none; opacity: 0; }
+  .ml-sideline[open] { opacity: 1; }
+  @starting-style { .ml-sideline[open] { opacity: 0; } }
+}

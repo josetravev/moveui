@@ -1,0 +1,78 @@
+/*
+  Themes: light (the default tokens), dark, and system (follows the OS).
+  <html data-theme="light|dark|system"> is set before first paint by the script in layout.tsx,
+  from localStorage "ml-theme". Only colour tokens change: motion is the same in both.
+  Dark keeps the editorial idea inverted: near-black page, white "ink", a lighter cobalt.
+*/
+/* Chrome text: banded metal for type, repeated once per line. Light theme: graphite on white. */
+:root {
+  --ml-chrome-text: linear-gradient(180deg, oklch(0.55 0.01 260) 0%, oklch(0.5 0.01 260) 30%, oklch(0.22 0.006 260) 49%, oklch(0.06 0 0) 55%, oklch(0.42 0.012 260) 64%, oklch(0.62 0.012 260) 78%, oklch(0.55 0.01 260) 100%);
+  --ml-chrome-text-sheen: oklch(0.72 0.01 260);
+}
+:root[data-theme="dark"] {
+  --ml-chrome-text: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(1 0 0) 32%, oklch(0.9 0.008 260) 46%, oklch(0.5 0.02 260) 54%, oklch(0.72 0.016 260) 61%, oklch(0.97 0.004 260) 74%, oklch(1 0 0) 100%);
+  --ml-chrome-text-sheen: oklch(1 0 0);
+  color-scheme: dark;
+  --ml-bg: oklch(0.165 0.003 17.4);
+  --ml-surface: oklch(0.205 0.003 17.4);
+  --ml-surface-2: oklch(0.245 0.003 17.4);
+  --ml-line: oklch(0.275 0.003 17.4);
+  --ml-fg: oklch(0.955 0 0);
+  --ml-fg-muted: oklch(0.7 0 0);
+  --ml-ink: oklch(0.955 0 0);
+  --ml-ink-fg: oklch(0.165 0.003 17.4);
+  --ml-accent: oklch(0.7 0.14 267.8);
+  --ml-accent-fg: oklch(0.165 0.003 17.4);
+  --ml-accent-press: oklch(0.62 0.15 267.8);
+  --ml-focus: oklch(0.72 0.14 267.8);
+  --ml-chrome-edge: inset 0 0 0 1px oklch(1 0 0 / 0.25), inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --ml-win: oklch(0.7 0.16 150);
+  --ml-win-soft: oklch(0.3 0.06 150);
+  --ml-win-fg: oklch(0.86 0.12 150);
+  --ml-miss: oklch(0.66 0.19 27);
+  --ml-miss-soft: oklch(0.3 0.07 27);
+  /* The hero fades into the page, whatever the page is */
+  & .ml-hero::after { background: linear-gradient(to bottom, transparent, oklch(0 0 0 / 0.16) 51%, var(--ml-bg)); }
+  /* Things that are always white on dark keep ink-dark text */
+  & .ml-hero__toggle:hover, & .ml-hero__toggle[aria-pressed="true"] { color: oklch(0.211 0.003 17.4); }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+  --ml-chrome-text: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(1 0 0) 32%, oklch(0.9 0.008 260) 46%, oklch(0.5 0.02 260) 54%, oklch(0.72 0.016 260) 61%, oklch(0.97 0.004 260) 74%, oklch(1 0 0) 100%);
+  --ml-chrome-text-sheen: oklch(1 0 0);
+  color-scheme: dark;
+  --ml-bg: oklch(0.165 0.003 17.4);
+  --ml-surface: oklch(0.205 0.003 17.4);
+  --ml-surface-2: oklch(0.245 0.003 17.4);
+  --ml-line: oklch(0.275 0.003 17.4);
+  --ml-fg: oklch(0.955 0 0);
+  --ml-fg-muted: oklch(0.7 0 0);
+  --ml-ink: oklch(0.955 0 0);
+  --ml-ink-fg: oklch(0.165 0.003 17.4);
+  --ml-accent: oklch(0.7 0.14 267.8);
+  --ml-accent-fg: oklch(0.165 0.003 17.4);
+  --ml-accent-press: oklch(0.62 0.15 267.8);
+  --ml-focus: oklch(0.72 0.14 267.8);
+  --ml-chrome-edge: inset 0 0 0 1px oklch(1 0 0 / 0.25), inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --ml-win: oklch(0.7 0.16 150);
+  --ml-win-soft: oklch(0.3 0.06 150);
+  --ml-win-fg: oklch(0.86 0.12 150);
+  --ml-miss: oklch(0.66 0.19 27);
+  --ml-miss-soft: oklch(0.3 0.07 27);
+  /* The hero fades into the page, whatever the page is */
+  & .ml-hero::after { background: linear-gradient(to bottom, transparent, oklch(0 0 0 / 0.16) 51%, var(--ml-bg)); }
+  /* Things that are always white on dark keep ink-dark text */
+  & .ml-hero__toggle:hover, & .ml-hero__toggle[aria-pressed="true"] { color: oklch(0.211 0.003 17.4); }
+  }
+}
+
+/* Switching theme: the new one is revealed by a floodlight, a circle opening from the switch. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  animation: ml-theme-reveal var(--ml-dur-flight) var(--ml-ease-out);
+}
+@keyframes ml-theme-reveal {
+  from { clip-path: circle(0 at var(--ml-theme-x, 100%) var(--ml-theme-y, 0)); }
+  to { clip-path: circle(150vmax at var(--ml-theme-x, 100%) var(--ml-theme-y, 0)); }
+}

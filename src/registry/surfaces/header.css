@@ -1,0 +1,47 @@
+/*
+  Header: the dialog rises into place and lands, the page behind dims. For modals and confirms.
+  Use on a native <dialog> opened with showModal(). Enter: --ml-dur-travel with --ml-ease-settle.
+  Exit: --ml-dur-exit, drops back without a bounce. The backdrop fades on --ml-dur-base.
+  Reduced motion: opacity only.
+*/
+.ml-header {
+  --_from: translateY(24px) scale(0.97);
+  opacity: 0;
+  transform: var(--_from);
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    transform var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+/* Keeps the native centring even under CSS resets (Tailwind sets margin: 0 on everything). */
+dialog.ml-header { margin: auto; }
+.ml-header[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--ml-dur-quick) var(--ml-ease-out),
+    transform var(--ml-dur-travel) var(--ml-ease-settle),
+    overlay var(--ml-dur-travel) allow-discrete,
+    display var(--ml-dur-travel) allow-discrete;
+}
+@starting-style {
+  .ml-header[open] { opacity: 0; transform: var(--_from); }
+}
+.ml-header::backdrop {
+  background: oklch(0.2 0 0 / 0);
+  transition:
+    background-color var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+.ml-header[open]::backdrop {
+  background: oklch(0.2 0 0 / 0.4);
+  transition-duration: var(--ml-dur-base);
+}
+@starting-style {
+  .ml-header[open]::backdrop { background: oklch(0.2 0 0 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-header { --_from: none; }
+}

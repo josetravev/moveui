@@ -1,0 +1,58 @@
+/* Sidebar scroll hint: a progressive fade (blur, then the page colour) pinned to the bottom of the sidebar says
+   "there is more below". It switches off when you reach the end; a lighter one appears at the top once
+   you have scrolled. Driven by the sidebar's own scroll (scroll-driven animations); where those are not
+   supported, the bottom fade simply stays. */
+@media (min-width: 64rem) {
+  .ml-side { padding-bottom: 5rem; }
+  .ml-side::before,
+  .ml-side::after {
+    content: "";
+    position: sticky;
+    z-index: 1;
+    display: block;
+    margin-inline: -1.25rem;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .ml-side::after {
+    bottom: -5rem; /* sits on the very bottom edge, over the padding */
+    height: 6rem;
+    margin-top: -6rem;
+    background: linear-gradient(to bottom, color-mix(in oklch, var(--ml-bg) 0%, transparent), color-mix(in oklch, var(--ml-bg) 75%, transparent) 55%, var(--ml-bg));
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  }
+  .ml-side::before {
+    top: -3rem; /* the top edge, over the top padding */
+    height: 3.5rem;
+    margin-bottom: -3.5rem;
+    background: linear-gradient(to top, color-mix(in oklch, var(--ml-bg) 0%, transparent), var(--ml-bg));
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 60%);
+    mask-image: linear-gradient(to top, transparent, #000 60%);
+    opacity: 0;
+  }
+  @supports (animation-timeline: scroll()) {
+    .ml-side::after {
+      opacity: 0;
+      animation: ml-side-more linear both;
+      animation-timeline: scroll(nearest block);
+    }
+    .ml-side::before {
+      animation: ml-side-top linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+}
+@keyframes ml-side-more { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ml-side-top { 0% { opacity: 0; } 8%, 100% { opacity: 1; } }
+
+/* Links: the one in view in full colour, the rest at 60% of it (white in dark, ink in light).
+   The colour eases as the active item changes while you scroll. */
+.ml-side li > a {
+  color: color-mix(in oklch, var(--ml-fg) 60%, transparent);
+  transition: color var(--ml-dur-quick) var(--ml-ease-out);
+}
+.ml-side li > a:hover,
+.ml-side li > a[aria-current] { color: var(--ml-fg); }
+.ml-side li > a[aria-current] { text-decoration: none; }

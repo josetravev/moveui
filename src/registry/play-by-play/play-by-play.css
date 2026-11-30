@@ -1,0 +1,101 @@
+/*
+  Play-by-play. Panel: grid rows 0fr to 1fr, --ml-dur-base with --ml-ease-settle; closes on --ml-dur-exit.
+  New step: drops 6px into place with --ml-ease-settle and the timeline line draws down to it.
+  Done: the check pops in (Kick) as the header settles. Reduced motion: quick fades, no drop.
+*/
+.ml-pbp { width: 100%; font-size: 0.875rem; }
+.ml-pbp__head {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ml-fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.ml-pbp__head:disabled { cursor: default; }
+.ml-pbp__head:not(:disabled):hover { color: var(--ml-fg); }
+.ml-pbp__head:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+.ml-pbp__done { display: inline-flex; align-items: center; gap: 0.6rem; }
+.ml-pbp__whistle {
+  width: 16px; height: 16px; flex: none;
+  fill: none; stroke: var(--ml-win); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  animation: ml-pbp-kick var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+@keyframes ml-pbp-kick { from { opacity: 0; scale: 0.5; } }
+.ml-pbp__chev {
+  width: 7px; height: 7px; margin-left: 0.15rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg; translate: 0 -2px;
+  transition: rotate var(--ml-dur-base) var(--ml-ease-settle), translate var(--ml-dur-base) var(--ml-ease-settle);
+}
+[data-open] > .ml-pbp__head .ml-pbp__chev { rotate: 225deg; translate: 0 2px; }
+
+.ml-pbp__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ml-dur-exit) var(--ml-ease-out);
+}
+[data-open] > .ml-pbp__panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--ml-dur-base) var(--ml-ease-settle);
+}
+:not([data-running])[data-open] > .ml-pbp__panel { cursor: pointer; }
+.ml-pbp__list { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; }
+
+/* The timeline: a line down the left, a mark on each play */
+.ml-pbp__play {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 4.5rem 1fr;
+  column-gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.55rem 0 0.55rem 1rem;
+  animation: ml-pbp-drop var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+.ml-pbp__play:first-child { margin-top: 0.4rem; }
+.ml-pbp__play::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--ml-line);
+  transform-origin: top;
+  animation: ml-pbp-line var(--ml-dur-base) var(--ml-ease-out) both;
+}
+.ml-pbp__play::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.95rem;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ml-bg);
+  border: 1.5px solid var(--ml-ink);
+}
+[data-running] .ml-pbp__play:last-child::after { background: var(--ml-ink); }
+.ml-pbp__min { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.75rem; color: var(--ml-fg-muted); font-variant-numeric: tabular-nums; }
+.ml-pbp__kind { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; }
+.ml-pbp__text { color: var(--ml-fg); line-height: 1.4; }
+.ml-pbp__detail {
+  grid-column: 3;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface-2);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--ml-fg-muted);
+  white-space: pre-wrap;
+}
+@keyframes ml-pbp-drop { from { opacity: 0; translate: 0 -6px; } }
+@keyframes ml-pbp-line { from { scale: 1 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-pbp__play { animation-name: ml-pbp-fade; }
+  .ml-pbp__play::before { animation: none; }
+  @keyframes ml-pbp-fade { from { opacity: 0; } }
+}

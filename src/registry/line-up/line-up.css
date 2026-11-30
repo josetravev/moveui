@@ -1,0 +1,135 @@
+/*
+  Line-up. Running: a stopwatch sweep (one turn per two beats). Done: the mark pops (Kick, --ml-ease-settle)
+  and the tick draws on over --ml-dur-base. Failed: Miss, the row lunges 8px right toward the problem,
+  falls short, settles (--ml-dur-travel). Details open with grid rows (Half-time motion).
+  Reduced motion: no sweep, no lunge, no draw; colour and text still change.
+*/
+.ml-lineup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; width: 100%; min-width: 0; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+.ml-lineup[data-variant="list"] { gap: 0; border-top: 1px solid var(--ml-ink); }
+
+.ml-lineup__row {
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  background: var(--ml-bg);
+  transition: border-color var(--ml-dur-quick) var(--ml-ease-out);
+}
+[data-variant="list"] .ml-lineup__row { border-width: 0 0 1px; border-radius: 0; background: none; }
+.ml-lineup__row[data-status="failed"] {
+  border-color: var(--ml-miss);
+  animation: ml-lineup-miss var(--ml-dur-travel) both;
+}
+[data-variant="list"] .ml-lineup__row[data-status="failed"] { border-color: var(--ml-line); }
+
+.ml-lineup__main { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 0.75rem; }
+[data-variant="list"] .ml-lineup__main { padding-inline: 0; }
+
+/* The mark: shirt number, stopwatch, tick or miss */
+.ml-lineup__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px; flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--ml-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+[data-status="queued"] .ml-lineup__mark { color: var(--ml-fg-muted); }
+[data-status="running"] .ml-lineup__mark { border-color: var(--ml-line); }
+[data-status="done"] .ml-lineup__mark,
+[data-status="failed"] .ml-lineup__mark {
+  border: 0;
+  animation: ml-lineup-kick var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+[data-status="done"] .ml-lineup__mark { background: var(--ml-win); }
+[data-status="failed"] .ml-lineup__mark { background: var(--ml-miss); }
+.ml-lineup__mark svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-status="done"] .ml-lineup__mark path {
+  stroke-dasharray: 14;
+  animation: ml-lineup-chalk var(--ml-dur-base) var(--ml-ease-out) calc(var(--ml-dur-tap)) both;
+}
+.ml-lineup__watch {
+  position: absolute;
+  inset: -1.5px;
+  width: 28px !important; height: 28px !important;
+  stroke: var(--ml-ink) !important; stroke-width: 1.5 !important;
+  stroke-dasharray: 20 60;
+  animation: ml-lineup-sweep calc(var(--ml-beat) * 2) linear infinite;
+}
+
+.ml-lineup__title { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-status="queued"] .ml-lineup__title { color: var(--ml-fg-muted); }
+.ml-lineup__meta { color: var(--ml-fg-muted); white-space: nowrap; }
+@container (max-width: 22rem) { .ml-lineup__meta { display: none; } }
+.ml-lineup { container-type: inline-size; }
+
+.ml-lineup__badge {
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--ml-radius);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: ml-lineup-badge var(--ml-dur-base) var(--ml-ease-settle) both;
+}
+[data-status="queued"] .ml-lineup__badge { color: var(--ml-fg-muted); }
+[data-status="running"] .ml-lineup__badge { background: var(--ml-surface-2); }
+[data-status="done"] .ml-lineup__badge { background: var(--ml-win-soft); color: var(--ml-win-fg); }
+[data-status="failed"] .ml-lineup__badge { background: var(--ml-miss-soft); color: var(--ml-miss); }
+
+.ml-lineup__retry,
+.ml-lineup__more {
+  appearance: none;
+  border: 1px solid var(--ml-ink);
+  border-radius: var(--ml-radius-control);
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  font: inherit;
+  cursor: pointer;
+}
+.ml-lineup__retry { padding: 0.35rem 0.6rem; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; animation: ml-lineup-badge var(--ml-dur-base) var(--ml-ease-settle) var(--ml-dur-base) both; }
+.ml-lineup__retry:hover { background: var(--ml-ink); color: var(--ml-ink-fg); }
+.ml-lineup__more { display: grid; place-items: center; width: 28px; height: 28px; border-color: transparent; }
+/* The chevron is narrower than its 28px tap area: pull the button out so the icon lines up with the row's
+   right padding, the same distance as the status mark on the left. */
+.ml-lineup__more { margin-right: -9px; }
+/* The whole row opens and closes its details */
+.ml-lineup__row:has(.ml-lineup__more) .ml-lineup__main,
+.ml-lineup__row[data-open] .ml-lineup__panel { cursor: pointer; }
+.ml-lineup__more:hover { border-color: var(--ml-line); }
+.ml-lineup__more span {
+  width: 7px; height: 7px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg; translate: 0 -2px;
+  transition: rotate var(--ml-dur-base) var(--ml-ease-settle), translate var(--ml-dur-base) var(--ml-ease-settle);
+}
+[data-open] .ml-lineup__more span { rotate: 225deg; translate: 0 2px; }
+.ml-lineup__retry:focus-visible,
+.ml-lineup__more:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+
+.ml-lineup__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ml-dur-exit) var(--ml-ease-out); }
+[data-open] > .ml-lineup__panel { grid-template-rows: 1fr; transition: grid-template-rows var(--ml-dur-base) var(--ml-ease-settle); }
+.ml-lineup__detail { min-height: 0; overflow: hidden; }
+.ml-lineup__detail > * { margin: 0 0.75rem 0.75rem calc(0.75rem + 28px + 0.75rem); color: var(--ml-fg-muted); line-height: 1.45; }
+[data-variant="list"] .ml-lineup__detail > * { margin-left: calc(28px + 0.75rem); margin-right: 0; }
+
+@keyframes ml-lineup-kick { 0% { scale: 0.6; } }
+@keyframes ml-lineup-chalk { from { stroke-dashoffset: 14; } }
+@keyframes ml-lineup-sweep { to { rotate: 360deg; } }
+@keyframes ml-lineup-badge { from { opacity: 0; translate: 0 3px; } }
+/* Miss: lunge toward the problem, fall short, come back ready */
+@keyframes ml-lineup-miss {
+  0% { translate: 0 0; animation-timing-function: var(--ml-ease-kick); }
+  22% { translate: 8px 0; animation-timing-function: var(--ml-ease-out); }
+  48% { translate: -3px 0; animation-timing-function: var(--ml-ease-out); }
+  72% { translate: 1px 0; }
+  100% { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-lineup__row[data-status="failed"],
+  .ml-lineup__mark,
+  .ml-lineup__mark path,
+  .ml-lineup__watch { animation: none !important; }
+}

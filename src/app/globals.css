@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-bg: var(--ml-bg);
+  --color-surface: var(--ml-surface);
+  --color-surface-2: var(--ml-surface-2);
+  --color-line: var(--ml-line);
+  --color-fg: var(--ml-fg);
+  --color-muted: var(--ml-fg-muted);
+  --color-accent: var(--ml-accent);
+  --font-sans: var(--ml-font-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  font-family: var(--ml-font-sans);
+  letter-spacing: var(--ml-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero: full-bleed, centred, all caps. The backdrop drifts slowly, like footage behind the type. */
+.ml-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 88svh; /* see hero.css */
+  display: grid;
+  place-items: center;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  color: white;
+}
+
+.ml-hero::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(40% 50% at 25% 30%, oklch(0.55 0.04 230 / 0.9), transparent 70%),
+    radial-gradient(35% 45% at 75% 20%, oklch(0.78 0.02 230 / 0.7), transparent 70%),
+    radial-gradient(50% 60% at 60% 80%, oklch(0.3 0.03 220), transparent 75%),
+    var(--ml-night);
+  filter: blur(40px);
+  animation: ml-drift 24s ease-in-out infinite alternate;
+}
+
+.ml-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, oklch(0 0 0 / 0.16) 51%, var(--ml-ink));
+}
+
+@keyframes ml-drift {
+  to { transform: translate3d(4%, -3%, 0) scale(1.08) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-hero::before { animation: none; }
+}
+
+/* ASCII layer: between the drifting backdrop and the bottom fade, so it fades out with the hero */
+.ml-ascii {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--ml-dur-travel) var(--ml-ease-out);
+}
+.ml-ascii.is-off { opacity: 0; }
+
+.ml-hero__toggle {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.55em 0.9em;
+  border: 1px solid oklch(1 0 0 / 0.5);
+  border-radius: var(--ml-radius-control);
+  background: none;
+  color: white;
+  font: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--ml-dur-quick) var(--ml-ease-out), color var(--ml-dur-quick) var(--ml-ease-out);
+}
+.ml-hero__toggle:hover,
+.ml-hero__toggle[aria-pressed="true"] { background: white; color: var(--ml-ink); }
+.ml-hero__toggle:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.ml-hero__eyebrow {
+  font-size: clamp(1rem, 1.6vw, 1.375rem);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.ml-hero__title {
+  font-size: clamp(2.75rem, 8.2vw, 8rem);
+  font-weight: 500;
+  line-height: var(--ml-leading-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 16ch;
+  margin-inline: auto;
+}
+
+/* CTA: outlined caps on a thick rule. Fill comes in on hover. */
+.ml-hero__cta {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding-bottom: 0.1em;
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px white;
+  border-bottom: 0.08em solid white;
+  transition: color var(--ml-dur-base) var(--ml-ease-out);
+}
+
+.ml-hero__cta:hover { color: white; }
+
+.ml-hero__cta:focus-visible {
+  outline: 2px solid var(--ml-focus);
+  outline-offset: 6px;
+}
+
+/* Top bar: white, ink, small caps-free links like a store header. */
+.ml-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 52px;
+  padding-inline: 1.25rem;
+  background: var(--ml-bg);
+  border-bottom: 1px solid var(--ml-line);
+  font-size: 0.875rem;
+}
+.ml-bar__mark { font-weight: 700; text-transform: uppercase; font-size: 1rem; }
+
+/* Logo: chrome ball + wordmark. Each hover or focus kicks the ball one more turn; it slows like a real spin. */
+.ml-logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none !important; }
+.ml-logo__mark {
+  width: auto;
+  height: 22px;
+  flex: none;
+  transition: transform var(--ml-dur-travel) var(--ml-ease-kick);
+}
+.ml-logo:hover .ml-logo__mark,
+.ml-logo:focus-visible .ml-logo__mark { transform: translateX(3px) skewX(-6deg); }
+.ml-logo__dev { color: var(--ml-fg-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .ml-logo__mark { transition: none; transform: none !important; }
+}
+.ml-bar nav { display: flex; gap: 1.5rem; }
+.ml-bar a { text-underline-offset: 3px; }
+.ml-bar a:hover,
+.ml-bar nav a[aria-current] { text-decoration: underline; }
+.ml-bar a:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 3px; }
+
+/* Library layout: sidebar + grid. Sidebar is sticky under the 52px top bar. */
+.ml-layout { display: block; }
+@media (min-width: 64rem) {
+  .ml-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+}
+
+.ml-side { font-size: 0.875rem; }
+.ml-side__desktop { display: none; }
+@media (min-width: 64rem) {
+  .ml-side {
+    position: sticky;
+    top: 52px;
+    align-self: start;
+    max-height: calc(100svh - 52px);
+    overflow-y: auto;
+    padding: 3rem 1.25rem 2rem;
+    border-right: 1px solid var(--ml-line);
+  }
+  .ml-side__mobile { display: none; }
+  .ml-side__desktop { display: block; }
+}
+
+.ml-side__mobile { border-bottom: 1px solid var(--ml-line); padding: 0 1.25rem; }
+.ml-side__mobile summary {
+  cursor: pointer;
+  padding-block: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  list-style: none;
+}
+.ml-side__mobile summary::after { content: "+"; float: right; font-weight: 400; }
+.ml-side__mobile[open] summary::after { content: "–"; }
+.ml-side__mobile .ml-side__groups { padding-bottom: 1.25rem; }
+
+.ml-side__groups { display: grid; gap: 1.75rem; }
+.ml-side__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ml-side__head span { color: var(--ml-fg-muted); font-weight: 400; }
+.ml-side ul { display: grid; gap: 0.15rem; }
+.ml-side a,
+.ml-side__soon {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+}
+.ml-side a { text-underline-offset: 3px; }
+.ml-side a:hover { text-decoration: underline; }
+.ml-side a[aria-current] { color: var(--ml-accent); text-decoration: underline; }
+.ml-side a:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+.ml-side__soon { color: var(--ml-fg-muted); }
+.ml-side__soon span { font-size: 0.6875rem; text-transform: uppercase; }
+
+/* Manifesto: editorial, big caps statements, numbered rules on hairlines */
+.ml-manifesto__head { padding: 6rem 1.25rem 4rem; max-width: 80rem; }
+.ml-manifesto__head .ml-hero__eyebrow { color: var(--ml-fg-muted); }
+.ml-manifesto__title {
+  font-size: clamp(2.75rem, 7.5vw, 7rem);
+  font-weight: 500;
+  line-height: var(--ml-leading-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ml-manifesto__lede { margin-top: 2rem; max-width: 40rem; font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; display: grid; gap: 1em; }
+.ml-manifesto__label {
+  padding: 3rem 1.25rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ml-manifesto__list { border-top: 1px solid var(--ml-fg); }
+.ml-manifesto__list li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem 1.25rem;
+  border-bottom: 1px solid var(--ml-line);
+}
+@media (min-width: 64rem) {
+  .ml-manifesto__list li { grid-template-columns: 6rem minmax(0, 28rem) minmax(0, 32rem); align-items: baseline; }
+}
+.ml-manifesto__num { font-family: var(--font-mono); font-size: 0.875rem; color: var(--ml-fg-muted); }
+.ml-manifesto__list h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 500; line-height: 1; text-transform: uppercase; }
+.ml-manifesto__list p { grid-column: 2; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+@media (min-width: 64rem) { .ml-manifesto__list p { grid-column: 3; } }
+
+.ml-manifesto__end { padding: 6rem 1.25rem 8rem; text-align: center; }
+.ml-manifesto__cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.15em;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid currentColor;
+}
+.ml-manifesto__cta:hover { color: var(--ml-accent); }
+.ml-manifesto__cta:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 4px; }
+
+/* The three beliefs read louder than the build rules */
+.ml-manifesto__list--big li { padding-block: 3rem; }
+.ml-manifesto__list--big h3 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: var(--ml-leading-display); }
+.ml-manifesto__list--big p { font-size: 1.25rem; line-height: 1.4; }
+
+/* chrome hover */
+
+/* Caps titles: tighter tracking that scales with the size */
+.ml-hero__title,
+.ml-manifesto__title,
+.ml-manifesto__list h3 { letter-spacing: var(--ml-tracking-display); }

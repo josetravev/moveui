@@ -1,0 +1,70 @@
+/*
+  Half-time accordion. Open: grid rows 0fr to 1fr on --ml-dur-base with --ml-ease-settle, the content
+  rises 6px into place. Close: --ml-dur-exit, no settle. The plus turns into a minus.
+  Reduced motion: tokens make it near-instant.
+*/
+.ml-accordion { width: 100%; border-top: 1px solid var(--ml-ink); }
+.ml-accordion__item { border-bottom: 1px solid var(--ml-line); }
+.ml-accordion h3 { margin: 0; font: inherit; }
+.ml-accordion__head {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.ml-accordion__head:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+
+/* Plus to minus: the vertical bar folds flat */
+.ml-accordion__mark { position: relative; width: 10px; height: 10px; flex: none; }
+.ml-accordion__mark::before,
+.ml-accordion__mark::after {
+  content: "";
+  position: absolute;
+  inset: 4.25px 0;
+  background: currentColor;
+  transition: transform var(--ml-dur-base) var(--ml-ease-settle);
+}
+.ml-accordion__mark::after { transform: rotate(90deg); }
+[data-open] > h3 .ml-accordion__mark::after { transform: rotate(0deg); }
+
+.ml-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ml-dur-exit) var(--ml-ease-out);
+}
+[data-open] > .ml-accordion__panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--ml-dur-base) var(--ml-ease-settle);
+}
+.ml-accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ml-fg-muted);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--ml-dur-exit) var(--ml-ease-out), transform var(--ml-dur-exit) var(--ml-ease-out);
+}
+[data-open] > .ml-accordion__panel > .ml-accordion__inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--ml-dur-base) var(--ml-ease-out), transform var(--ml-dur-base) var(--ml-ease-settle);
+}
+/* Padding lives inside the clipped box, so closing never jumps */
+.ml-accordion__pad { padding-bottom: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ml-accordion__inner { transform: none; }
+}

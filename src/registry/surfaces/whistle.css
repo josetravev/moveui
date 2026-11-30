@@ -1,0 +1,37 @@
+/*
+  Whistle: a quick lift and fade, no bounce. For tooltips.
+  Waits --ml-delay-hint before showing (so passing the pointer over things stays quiet),
+  never waits before hiding. Enter --ml-dur-quick, exit --ml-dur-tap.
+  CSS only: put .ml-whistle inside a .ml-whistle-host (shows on hover and keyboard focus),
+  or toggle [data-open] / use a native [popover]. Reduced motion: opacity only.
+*/
+.ml-whistle {
+  --_from: translateY(4px);
+  opacity: 0;
+  transform: var(--_from);
+  pointer-events: none;
+  transition:
+    opacity var(--ml-dur-tap) var(--ml-ease-out),
+    transform var(--ml-dur-tap) var(--ml-ease-out),
+    overlay var(--ml-dur-tap) allow-discrete,
+    display var(--ml-dur-tap) allow-discrete;
+}
+.ml-whistle-host:hover > .ml-whistle,
+.ml-whistle-host:has(:focus-visible) > .ml-whistle,
+.ml-whistle:popover-open,
+.ml-whistle[data-open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--ml-dur-quick) var(--ml-ease-out) var(--ml-delay-hint),
+    transform var(--ml-dur-quick) var(--ml-ease-out) var(--ml-delay-hint),
+    overlay var(--ml-dur-quick) allow-discrete var(--ml-delay-hint),
+    display var(--ml-dur-quick) allow-discrete var(--ml-delay-hint);
+}
+@starting-style {
+  .ml-whistle:popover-open,
+  .ml-whistle[data-open] { opacity: 0; transform: var(--_from); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-whistle { --_from: none; }
+}

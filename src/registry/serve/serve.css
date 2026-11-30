@@ -1,0 +1,38 @@
+/*
+  Serve (tennis): the toss and the hit. For banners and announcements.
+  In (--ml-dur-flight): rises past its place, hangs at the top for a beat, comes down hard and
+  squashes a little on contact. Out (--ml-dur-exit): lifts and fades, no bounce.
+  Put .ml-serve on any element that you show with [data-open], a native [popover], or simply mount
+  (add [data-open] when it mounts). Reduced motion: a plain fade.
+*/
+.ml-serve {
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    translate var(--ml-dur-exit) var(--ml-ease-out),
+    overlay var(--ml-dur-exit) allow-discrete,
+    display var(--ml-dur-exit) allow-discrete;
+}
+.ml-serve[data-open],
+.ml-serve:popover-open {
+  opacity: 1;
+  translate: 0 0;
+  transform-origin: 50% 100%;
+  animation: ml-serve-in var(--ml-dur-flight) both;
+}
+@keyframes ml-serve-in {
+  /* the toss: up past its place */
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); animation-timing-function: var(--ml-ease-out); }
+  32% { opacity: 1; transform: translateY(-10px); animation-timing-function: linear; }
+  /* the hang at the top of the toss */
+  52% { transform: translateY(-11px); animation-timing-function: cubic-bezier(0.6, 0, 0.95, 0.4); }
+  /* the hit: down hard, squash on contact */
+  70% { transform: translateY(0) scale(var(--ml-impact-x), var(--ml-impact-y)); animation-timing-function: var(--ml-ease-out); }
+  84% { transform: translateY(-2px) scale(calc(2 - var(--ml-impact-x)), calc(2 - var(--ml-impact-y))); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-serve { translate: none; }
+  @keyframes ml-serve-in { from { opacity: 0; } to { opacity: 1; } }
+}

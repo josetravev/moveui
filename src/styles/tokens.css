@@ -1,0 +1,98 @@
+/*
+  Move UI tokens. Theme: Pitch (sports and movement).
+  Every component reads colour, duration and easing from here, nothing is hardcoded.
+  A theme pack (for example Neon Sunset) only overrides these variables.
+*/
+
+:root {
+  /* Colour: retail editorial. White page, ink type, light grey stages, one cobalt accent. */
+  --ml-bg: oklch(1 0 0);
+  --ml-surface: oklch(0.964 0 0);
+  --ml-surface-2: oklch(0.937 0 0);
+  --ml-line: oklch(0.937 0 0);
+  --ml-fg: oklch(0.211 0.003 17.4);
+  --ml-fg-muted: oklch(0.545 0 0);
+  --ml-ink: oklch(0.211 0.003 17.4);
+  --ml-ink-fg: oklch(1 0 0);
+  --ml-accent: oklch(0.467 0.164 267.8);
+  --ml-accent-fg: oklch(1 0 0);
+  --ml-accent-press: oklch(0.4 0.15 267.8);
+  --ml-night: oklch(0.278 0.021 269.3);
+  /* Chrome: the brand's highlight (the "M." mark, the ball). Hover and active states of ink buttons
+     turn to polished metal: a banded gradient, a light sheen that crosses on hover, ink text.
+     Bands stay light enough for ink text to keep at least 4.5:1 contrast. */
+  --ml-chrome: linear-gradient(180deg, oklch(0.98 0 0) 0%, oklch(0.91 0.004 260) 28%, oklch(0.78 0.01 260) 47%, oklch(0.74 0.012 260) 53%, oklch(0.87 0.006 260) 72%, oklch(0.97 0 0) 100%);
+  --ml-chrome-press: linear-gradient(180deg, oklch(0.88 0.004 260) 0%, oklch(0.8 0.008 260) 30%, oklch(0.7 0.012 260) 50%, oklch(0.78 0.008 260) 72%, oklch(0.9 0.002 260) 100%);
+  --ml-chrome-sheen: linear-gradient(110deg, transparent 32%, oklch(1 0 0 / 0.8) 46%, oklch(1 0 0 / 0.15) 54%, transparent 64%);
+  --ml-chrome-edge: inset 0 0 0 1px oklch(0.45 0.01 260 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --ml-chrome-fg: oklch(0.211 0.003 17.4);
+  --ml-focus: oklch(0.467 0.164 267.8);
+  /* Status: pitch green for done, a clear red for a miss. Used by the agent pieces. */
+  --ml-win: oklch(0.6 0.15 150);
+  --ml-win-soft: oklch(0.95 0.04 150);
+  --ml-win-fg: oklch(0.42 0.12 150);    /* text on win-soft */
+  --ml-miss: oklch(0.57 0.2 27);
+  --ml-miss-soft: oklch(0.95 0.03 27);
+
+  /* Duration */
+  --ml-dur-tap: 120ms;
+  --ml-dur-quick: 200ms;
+  --ml-dur-base: 320ms;
+  --ml-dur-travel: 560ms;
+  --ml-dur-flight: 760ms;
+  --ml-dur-exit: calc(var(--ml-dur-base) * 0.6); /* closing is always faster than opening */
+  --ml-delay-hint: 300ms;                        /* tooltips wait before they show, never before they hide */
+  --ml-stagger: 30ms;
+  --ml-beat: 500ms;                              /* one beat (120bpm): loaders and rhythms run on it */
+  --ml-wait: 400ms;                              /* loaders stay hidden this long: quick work never flashes one */                            /* gap between items that enter as a group */
+
+  /* Easing */
+  --ml-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ml-ease-kick: cubic-bezier(0.2, 0.9, 0.3, 1);
+  /* Spring k=380 c=26 m=1 sampled over --ml-dur-travel: one 6% overshoot, then settles */
+  --ml-ease-settle: linear(0, 0.064, 0.211, 0.391, 0.569, 0.726, 0.851, 0.943, 1.004, 1.04, 1.057, 1.06, 1.055, 1.045, 1.035, 1.024, 1.015, 1.008, 1.003, 0.999, 0.997, 0.997, 0.996, 0.997, 0.997, 0.998, 0.999, 0.999, 1);
+
+  /* JS springs (stiffness, damping ratio). Read by components that follow a moving target. */
+  --ml-spring-liquid-lead: 520;
+  --ml-spring-liquid-tail: 150;
+  --ml-spring-liquid-ratio: 0.72;
+
+  /* Rolling ball pointer */
+  --ml-ball-size: 30px;
+  --ml-ball-stiffness: 900;
+  --ml-ball-damping: 52;
+  --ml-ball-hot-scale: 1.35;
+  --ml-dur-spin: 900ms;
+
+  /* Zero-g card (per 60fps frame, stepped by time so every screen feels the same) */
+  --ml-zerog-pull: 0.004;
+  --ml-zerog-drag: 0.985;
+  --ml-zerog-bounce: 0.6;
+
+  /* Landing squash for things that drop in (product intensity) */
+  --ml-impact-x: 1.02;
+  --ml-impact-y: 0.97;
+
+  /* Type: Helvetica, tight and plain. Fixed -0.39px tracking at every size, line-height 1 on display. */
+  --ml-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ml-tracking: -0.39px;
+  --ml-tracking-display: -0.07em; /* caps titles: scales with size */
+  --ml-leading-display: 0.94;
+
+  /* Shape: almost square */
+  --ml-radius: 2px;
+  --ml-radius-control: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ml-dur-tap: 0ms;
+    --ml-dur-base: var(--ml-dur-quick);
+    --ml-dur-travel: var(--ml-dur-quick);
+    --ml-dur-flight: var(--ml-dur-quick);
+    --ml-ease-settle: var(--ml-ease-out);
+    --ml-stagger: 0ms;
+    --ml-impact-x: 1;
+    --ml-impact-y: 1;
+  }
+}

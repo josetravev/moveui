@@ -1,0 +1,108 @@
+/*
+  Top bar: inline links from 40rem up, a burger and a full-screen menu below.
+  Menu open: a reveal from the top down (clip-path) on --ml-dur-base with --ml-ease-settle,
+  links drop in one after another (--ml-stagger x 2). Close: --ml-dur-exit, all at once.
+  Burger: the two bars meet in the middle, then turn into an X.
+  Reduced motion: the tokens shorten everything to a quick fade.
+*/
+.ml-burger { display: none; }
+
+@media (max-width: 39.999rem) {
+  .ml-bar__links { display: none !important; }
+
+  .ml-burger {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: 0;
+    background: none;
+    color: var(--ml-fg);
+    cursor: pointer;
+  }
+  .ml-burger:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: -4px; }
+  .ml-burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    /* closing: unturn first, then spread */
+    transition:
+      rotate var(--ml-dur-quick) var(--ml-ease-out),
+      translate var(--ml-dur-quick) var(--ml-ease-out) var(--ml-dur-tap);
+  }
+  [data-menu="open"] .ml-burger span {
+    /* opening: meet in the middle first, then turn */
+    transition:
+      translate var(--ml-dur-tap) var(--ml-ease-out),
+      rotate var(--ml-dur-base) var(--ml-ease-settle) var(--ml-dur-tap);
+  }
+  [data-menu="open"] .ml-burger span:first-child { translate: 0 4px; rotate: 45deg; }
+  [data-menu="open"] .ml-burger span:last-child { translate: 0 -4px; rotate: -45deg; }
+}
+
+.ml-menu {
+  position: fixed;
+  inset: 52px 0 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.25rem 2rem;
+  background: var(--ml-bg);
+  border-top: 1px solid var(--ml-line);
+  overflow-y: auto;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--ml-dur-exit) var(--ml-ease-out),
+    visibility 0s linear var(--ml-dur-exit);
+}
+[data-menu="open"] .ml-menu {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path var(--ml-dur-travel) var(--ml-ease-out),
+    visibility 0s;
+}
+@media (min-width: 40rem) {
+  .ml-menu { display: none; }
+}
+
+.ml-bar .ml-menu nav { display: grid; gap: 0; }
+.ml-menu a,
+.ml-menu__foot {
+  opacity: 0;
+  translate: 0 -14px;
+  transition:
+    opacity var(--ml-dur-exit) var(--ml-ease-out),
+    translate var(--ml-dur-exit) var(--ml-ease-out);
+}
+[data-menu="open"] .ml-menu a,
+[data-menu="open"] .ml-menu__foot {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--ml-dur-quick) var(--ml-ease-out) calc(80ms + var(--i) * var(--ml-stagger) * 2),
+    translate var(--ml-dur-base) var(--ml-ease-settle) calc(80ms + var(--i) * var(--ml-stagger) * 2);
+}
+.ml-menu a {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--ml-line);
+  font-size: clamp(2.25rem, 12vw, 3.25rem);
+  font-weight: 500;
+  line-height: var(--ml-leading-display);
+  letter-spacing: var(--ml-tracking-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ml-menu a[aria-current] { color: var(--ml-accent); }
+.ml-menu a:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+.ml-menu__foot {
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  color: var(--ml-fg-muted);
+}
