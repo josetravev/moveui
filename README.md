@@ -111,6 +111,8 @@ Built with Next.js, Tailwind CSS v4 and TypeScript.
 
 ## Built in public
 
+Designed by José Trave Villalba, built with [Claude Code](https://claude.com/claude-code). That's why Claude shows up as a co-author on the commits.
+
 Follow along on [X](https://x.com/jtravev). Ideas, bugs and new moves are welcome as issues.
 
 ## License
