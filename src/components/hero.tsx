@@ -11,7 +11,7 @@ export function Hero() {
     <header className="ml-hero">
       <AsciiField className={ascii ? undefined : "is-off"} />
       <div>
-        <p className="ml-hero__eyebrow">Now in preview · 25.11.2026</p>
+        <p className="ml-hero__eyebrow">Open source · 01.12.2026</p>
         <h1 className="ml-hero__title">Motion with weight. Copy it, paste it, ship it.</h1>
         <a href="#library" className="ml-hero__cta">Browse</a>
       </div>
