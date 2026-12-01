@@ -49,16 +49,16 @@
     animation: ml-motto-rep var(--ml-dur-travel) var(--ml-ease-settle) both;
     animation-delay: calc(0.7s + var(--i) * 55ms);
   }
-  /* Sprints in upright, then, once the full stop has landed, kicks forward into italic and stays
-     there: the same move as the "M." mark in the logo (--ml-ease-kick, skewX -6deg). */
+  /* Sprints in upright once TRAIN. has landed, holds about a second so it can be read, then kicks
+     forward into italic and stays there: the same move as the "M." mark in the logo (--ml-ease-kick, skewX -6deg). */
   .ml-motto__move {
     transform-origin: 0 100%;
     animation:
-      ml-motto-sprint var(--ml-dur-travel) var(--ml-ease-settle) 1.15s both,
-      ml-motto-kick var(--ml-dur-travel) var(--ml-ease-kick) 2s forwards;
+      ml-motto-sprint var(--ml-dur-travel) var(--ml-ease-settle) 1.4s both,
+      ml-motto-kick var(--ml-dur-travel) var(--ml-ease-kick) 2.9s forwards;
   }
   .ml-motto__dot {
-    animation: ml-motto-land var(--ml-dur-base) var(--ml-ease-kick) 1.6s both;
+    animation: ml-motto-land var(--ml-dur-base) var(--ml-ease-kick) 1.85s both;
   }
 }
 
