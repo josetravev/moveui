@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drop",
+  "type": "registry:component",
+  "title": "Drop",
+  "description": "Dropdowns, selects. The drop ball: falls from the trigger and settles.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/drop.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/drop.css",
+      "content": "/*\n  Drop: the surface falls from its trigger and settles. For dropdowns, selects and menus.\n  Enter: --ml-dur-base with --ml-ease-settle. Exit: --ml-dur-exit, no bounce.\n  Works on a native [popover], or on any element you toggle with [data-open].\n  Set --ml-origin to the side it opens from (default: top). Reduced motion: opacity only.\n*/\n.ml-drop {\n  --_from: translateY(-8px) scaleY(0.94);\n  transform-origin: var(--ml-origin, top center);\n  opacity: 0;\n  transform: var(--_from);\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    transform var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-drop:popover-open,\n.ml-drop[data-open] {\n  opacity: 1;\n  transform: none;\n  transition:\n    opacity var(--ml-dur-quick) var(--ml-ease-out),\n    transform var(--ml-dur-base) var(--ml-ease-settle),\n    overlay var(--ml-dur-base) allow-discrete,\n    display var(--ml-dur-base) allow-discrete;\n}\n@starting-style {\n  .ml-drop:popover-open,\n  .ml-drop[data-open] { opacity: 0; transform: var(--_from); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-drop { --_from: none; }\n}\n"
+    }
+  ]
+}

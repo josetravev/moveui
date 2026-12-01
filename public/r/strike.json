@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "strike",
+  "type": "registry:component",
+  "title": "Strike",
+  "description": "Bulk delete, clear all. Comes in fast and the items scatter.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/strike/strike.css",
+      "type": "registry:file",
+      "target": "components/moveui/strike/strike.css",
+      "content": "/*\n  Strike (bowling): the ball comes down the lane and the pins scatter. For bulk delete and \"clear all\".\n  Put .ml-strike on the list, .ml-strike-pin on each row with --i (its index), --n on the list (the count),\n  and an optional <span class=\"ml-strike-ball\"> inside the list. Set [data-struck] on the list to bowl:\n  the ball rolls down the left edge and each row is knocked out as the ball reaches it, alternating sides,\n  spinning. Remove the rows on animationend of the last pin. Reduced motion: the rows fade, no ball.\n*/\n.ml-strike { position: relative; --n: 1; --_lane: var(--ml-dur-base); }\n.ml-strike-pin {\n  --i: 0;\n  --_s: calc(mod(var(--i), 2) * 2 - 1); /* -1 or 1: which way it flies */\n  --_v: calc(mod(var(--i), 3) - 1); /* -1, 0 or 1: up, flat or down */\n}\n.ml-strike[data-struck] .ml-strike-pin {\n  pointer-events: none;\n  animation: ml-strike-out var(--ml-dur-travel) both;\n  animation-delay: calc(var(--i) * var(--_lane) / var(--n));\n}\n@keyframes ml-strike-out {\n  /* the hit: knocked back the other way for a frame */\n  0% { opacity: 1; transform: none; animation-timing-function: var(--ml-ease-out); }\n  14% { transform: translateX(calc(var(--_s) * -6px)) rotate(calc(var(--_s) * -2deg)); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.4); }\n  /* the scatter: off to the side, tumbling */\n  100% { opacity: 0; transform: translate(calc(var(--_s) * 70%), calc(var(--_v) * 40px - 12px)) rotate(calc(var(--_s) * 24deg)); }\n}\n\n.ml-strike-ball {\n  position: absolute; left: -4px; top: 0; z-index: 1;\n  width: 18px; height: 18px; border-radius: 50%;\n  background: var(--ml-chrome); box-shadow: var(--ml-chrome-edge);\n  opacity: 0; pointer-events: none;\n}\n.ml-strike[data-struck] .ml-strike-ball { animation: ml-strike-ball calc(var(--_lane) + 120ms) cubic-bezier(0.4, 0, 0.9, 0.7) both; }\n@keyframes ml-strike-ball {\n  0% { opacity: 0; top: -24px; rotate: 0deg; }\n  10% { opacity: 1; }\n  90% { opacity: 1; }\n  100% { opacity: 0; top: 100%; rotate: 540deg; }\n}\n@media (prefers-reduced-motion: reduce) {\n  @keyframes ml-strike-out { to { opacity: 0; } }\n  .ml-strike[data-struck] .ml-strike-ball { animation: none; }\n}\n"
+    }
+  ]
+}

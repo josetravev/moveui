@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "relay",
+  "type": "registry:component",
+  "title": "Relay",
+  "description": "Steps, page changes. One step hands the baton to the next.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/relay/relay.tsx",
+      "type": "registry:component",
+      "target": "components/moveui/relay/relay.tsx",
+      "content": "\"use client\";\n\nimport { Children, useEffect, useRef, useState, type ReactNode } from \"react\";\nimport \"./relay.css\";\n\n/**\n * Relay (athletics): one step hands the baton to the next. The outgoing step runs off leaning forward;\n * the incoming one starts before it has gone (the handover zone), leans in and straightens as it\n * settles. Going back runs the other way. Both sit in the same grid cell, so nothing jumps.\n * Pass the steps as children and the current index as `step`. Focus moves to the new step.\n * <RelayBaton> is the progress track whose baton slides to the current step.\n * Reduced motion: a quick cross-fade.\n */\ntype Props = { step: number; children: ReactNode; label?: (i: number, n: number) => string; className?: string };\n\nexport function Relay({ step, children, label = (i, n) => `Step ${i + 1} of ${n}`, className }: Props) {\n  const steps = Children.toArray(children);\n  const [run, setRun] = useState({ cur: step, prev: null as number | null, dir: 1, leg: 0 });\n  // A new step: the current runner becomes the outgoing one (derived during render, no extra paint).\n  if (step !== run.cur) setRun({ cur: step, prev: run.cur, dir: step > run.cur ? 1 : -1, leg: run.leg + 1 });\n\n  const incoming = useRef<HTMLDivElement>(null);\n  useEffect(() => {\n    if (run.leg > 0) incoming.current?.focus({ preventScroll: true });\n  }, [run.leg]);\n\n  return (\n    <div className={[\"ml-relay\", className].filter(Boolean).join(\" \")} style={{ [\"--dir\" as string]: run.dir }}>\n      {run.prev !== null && run.prev !== run.cur && (\n        <div\n          key={`out-${run.leg}`}\n          className=\"ml-relay__leg\"\n          data-leaving=\"\"\n          aria-hidden=\"true\"\n          inert\n          onAnimationEnd={(e) => { if (e.target === e.currentTarget) setRun((r) => (r.leg === run.leg ? { ...r, prev: null } : r)); }}\n        >\n          {steps[run.prev]}\n        </div>\n      )}\n      <div\n        key={`in-${run.leg}`}\n        ref={incoming}\n        className=\"ml-relay__leg\"\n        data-entering={run.leg > 0 ? \"\" : undefined}\n        role=\"group\"\n        aria-label={label(run.cur, steps.length)}\n        tabIndex={-1}\n      >\n        {steps[run.cur]}\n      </div>\n    </div>\n  );\n}\n\n/** The track: n legs, the baton slides to the current one. Decorative; pair it with real step text. */\nexport function RelayBaton({ step, count, className }: { step: number; count: number; className?: string }) {\n  return (\n    <div className={[\"ml-baton\", className].filter(Boolean).join(\" \")} style={{ [\"--n\" as string]: count, [\"--i\" as string]: step }} aria-hidden=\"true\">\n      {Array.from({ length: count }, (_, i) => <span key={i} data-done={i < step ? \"\" : undefined} />)}\n      <b />\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/relay/relay.css",
+      "type": "registry:file",
+      "target": "components/moveui/relay/relay.css",
+      "content": "/*\n  Relay. Out: runs off over --ml-dur-base, leaning forward (skew), easing in like a runner pulling away.\n  In: starts after 35% of that (the handover), comes in from the other side leaning, and straightens\n  with --ml-ease-settle over --ml-dur-travel. --dir is 1 going forward, -1 going back.\n  Baton: slides along the track with --ml-ease-settle, stretching a little while it moves.\n*/\n.ml-relay { display: grid; }\n.ml-relay__leg { grid-area: 1 / 1; min-width: 0; }\n.ml-relay__leg:focus { outline: none; }\n.ml-relay__leg[data-leaving] {\n  pointer-events: none;\n  animation: ml-relay-out var(--ml-dur-base) cubic-bezier(0.5, 0, 0.9, 0.6) both;\n}\n.ml-relay__leg[data-entering] {\n  animation: ml-relay-in var(--ml-dur-travel) var(--ml-ease-settle) calc(var(--ml-dur-base) * 0.35) both;\n}\n@keyframes ml-relay-out {\n  to { opacity: 0; transform: translateX(calc(var(--dir) * -48px)) skewX(calc(var(--dir) * -6deg)); }\n}\n@keyframes ml-relay-in {\n  from { opacity: 0; transform: translateX(calc(var(--dir) * 48px)) skewX(calc(var(--dir) * -6deg)); }\n  40% { opacity: 1; }\n}\n\n.ml-baton { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; height: 4px; }\n.ml-baton span { border-radius: var(--ml-radius); background: var(--ml-line); transition: background-color var(--ml-dur-base) var(--ml-ease-out); }\n.ml-baton span[data-done] { background: var(--ml-fg-muted); }\n.ml-baton b {\n  position: absolute;\n  top: 0; bottom: 0; left: 0;\n  width: calc((100% - (var(--n) - 1) * 4px) / var(--n));\n  border-radius: var(--ml-radius);\n  background: var(--ml-ink);\n  transform: translateX(calc(var(--i) * (100% + 4px)));\n  transition: transform var(--ml-dur-travel) var(--ml-ease-settle);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  @keyframes ml-relay-out { to { opacity: 0; } }\n  @keyframes ml-relay-in { from { opacity: 0; } }\n}\n"
+    }
+  ]
+}

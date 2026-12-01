@@ -17,6 +17,7 @@ const ms = (name: string) => {
  * the black lifts on the new page. Like a cut between two scenes in a film.
  * It catches clicks on any same-site link whose path differs from the current one, so links on the
  * same page (like #library on the home page) stay instant. New tab clicks and reduced motion are left alone.
+ * Links marked data-cut="off" skip it too: the piece pages, where people move between pieces quickly.
  */
 export function CinemaCut() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export function CinemaCut() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.("a");
-      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download") || a.dataset.cut === "off") return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -68,17 +68,9 @@ body {
   .ml-hero::before { animation: none; }
 }
 
-/* ASCII layer: between the drifting backdrop and the bottom fade, so it fades out with the hero */
-.ml-ascii {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  transition: opacity var(--ml-dur-travel) var(--ml-ease-out);
-}
-.ml-ascii.is-off { opacity: 0; }
+/* ASCII layer: between the drifting backdrop and the bottom fade, so it fades out with the hero.
+   Its own styles live in the piece (registry/ascii-field/ascii-field.css). */
+.ml-hero .ml-ascii { z-index: -1; }
 
 .ml-hero__toggle {
   position: absolute;

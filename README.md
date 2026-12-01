@@ -49,19 +49,47 @@ I've loved sport since I was a kid. As a designer, I kept wondering how to bring
 
 ## Use a piece
 
-1. Copy [`src/styles/tokens.css`](src/styles/tokens.css) into your project and import it once. Every piece reads its colour, duration and easing from these variables. Nothing is hardcoded.
-2. Copy the folder of the piece you want, for example `src/registry/kick-off`.
-3. Import it and use it.
+Every piece has its own page on the site with a live preview, the code and a copy button. Pick one at [moveui-red.vercel.app](https://moveui-red.vercel.app), then choose how you want it.
+
+### With the shadcn CLI
+
+```bash
+npx shadcn@latest add https://moveui-red.vercel.app/r/kick-off.json
+```
+
+The files land in `components/moveui/`. The tokens come with the first piece. Import them once in your root layout:
 
 ```tsx
-import { KickOff } from "@/registry/kick-off/kick-off";
+import "@/components/moveui/tokens.css";
+```
+
+Then use the piece:
+
+```tsx
+import { KickOff } from "@/components/moveui/kick-off/kick-off";
 
 export function Cta() {
-  return <KickOff />;
+  return <KickOff label="Sign up" onScore={() => submit()} />;
 }
 ```
 
-No animation library needed. It's React 19 and CSS, with the Web Animations API where CSS can't do it. A `npx shadcn add` registry and an agent skill for Claude Code and Cursor are on the way.
+### By hand
+
+Copy [`src/styles/tokens.css`](src/styles/tokens.css) and the folder of the piece you want from [`src/registry`](src/registry). Every piece reads its colour, duration and easing from the tokens. Nothing is hardcoded.
+
+### With your agent
+
+Each piece page has a "Copy prompt" button: paste it into Claude Code, Cursor or any coding agent and it installs the piece and wires it in.
+
+To teach your agent the whole library and its motion rules, add the Move UI skill to your project:
+
+```bash
+npx shadcn@latest add https://moveui-red.vercel.app/r/skill.json
+```
+
+It lands in `.claude/skills/moveui/SKILL.md`. You can also read it at [moveui-red.vercel.app/SKILL.md](https://moveui-red.vercel.app/SKILL.md).
+
+No animation library needed. It's React 19 and CSS, with the Web Animations API where CSS can't do it.
 
 ## Rules every piece follows
 
@@ -76,6 +104,8 @@ No animation library needed. It's React 19 and CSS, with the Web Animations API 
 npm install
 npm run dev
 ```
+
+The registry (`public/r`) and the skill (`public/SKILL.md`) are built from [`src/content/pieces.ts`](src/content/pieces.ts) before every build. Run `npm run registry` to rebuild them by hand.
 
 Built with Next.js, Tailwind CSS v4 and TypeScript.
 

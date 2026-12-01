@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slam-dunk",
+  "type": "registry:component",
+  "title": "Slam dunk",
+  "description": "Important notifications. Comes down from above, hits, the rim shakes.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/slam-dunk/slam-dunk.css",
+      "type": "registry:file",
+      "target": "components/moveui/slam-dunk/slam-dunk.css",
+      "content": "/*\n  Slam dunk (basketball): comes down from above, hits, and the rim shakes. For notifications that matter.\n  The surface: .ml-dunk falls with gravity, squashes on impact, wobbles once and settles (--ml-dur-travel).\n  The rim: put .ml-dunk-rim on what it lands on (a bell, an inbox icon) and set [data-hit] at the moment\n  of impact; it shakes and calms down. Re-set the attribute (or re-key the element) to shake it again.\n  Out: --ml-dur-exit fade and lift. Reduced motion: a fade, no shake.\n*/\n.ml-dunk {\n  opacity: 0;\n  translate: 0 -6px;\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    translate var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-dunk[data-open],\n.ml-dunk:popover-open {\n  opacity: 1;\n  translate: 0 0;\n  transform-origin: 50% 0%;\n  animation: ml-dunk-in var(--ml-dur-travel) both;\n}\n@keyframes ml-dunk-in {\n  0% { opacity: 0; transform: translateY(-44px) scale(0.96); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }\n  12% { opacity: 1; }\n  /* the hit: impact at about 38% (that is when the rim gets [data-hit]) */\n  38% { transform: translateY(0) scale(calc(2 - var(--ml-impact-y)), var(--ml-impact-y)); animation-timing-function: var(--ml-ease-out); }\n  54% { transform: translateY(-3px) rotate(-1deg); animation-timing-function: ease-in-out; }\n  72% { transform: translateY(0) rotate(0.7deg); animation-timing-function: ease-in-out; }\n  86% { transform: rotate(-0.3deg); }\n  100% { opacity: 1; transform: none; }\n}\n\n.ml-dunk-rim { transform-origin: 50% 10%; }\n.ml-dunk-rim[data-hit] { animation: ml-dunk-rim var(--ml-dur-travel) var(--ml-ease-out); }\n@keyframes ml-dunk-rim {\n  0% { rotate: 0deg; }\n  14% { rotate: 14deg; }\n  30% { rotate: -11deg; }\n  46% { rotate: 7deg; }\n  62% { rotate: -4deg; }\n  80% { rotate: 1.5deg; }\n  100% { rotate: 0deg; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-dunk { translate: none; }\n  @keyframes ml-dunk-in { from { opacity: 0; } to { opacity: 1; } }\n  .ml-dunk-rim[data-hit] { animation: none; }\n}\n"
+    }
+  ]
+}

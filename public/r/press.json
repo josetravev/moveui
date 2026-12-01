@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "press",
+  "type": "registry:component",
+  "title": "Press",
+  "description": "Buttons, primary actions. Sinks under your foot, springs back off it.",
+  "categories": [
+    "essential"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/press/press.tsx",
+      "type": "registry:component",
+      "target": "components/moveui/press/press.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef, type ButtonHTMLAttributes, type KeyboardEvent } from \"react\";\nimport \"./press.css\";\n\n/**\n * Press: a button with weight. Sinks on press, springs back on release.\n * CSS does the motion. The only JS: Enter gets the same press feel that Space gets natively.\n */\nexport const Press = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(\n  function Press({ className, onKeyDown, onKeyUp, onBlur, ...props }, ref) {\n    const release = (el: HTMLElement) => el.removeAttribute(\"data-pressed\");\n    return (\n      <button\n        ref={ref}\n        className={[\"ml-press\", className].filter(Boolean).join(\" \")}\n        onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {\n          if (e.key === \"Enter\" && !e.repeat) e.currentTarget.setAttribute(\"data-pressed\", \"\");\n          onKeyDown?.(e);\n        }}\n        onKeyUp={(e) => {\n          if (e.key === \"Enter\") release(e.currentTarget);\n          onKeyUp?.(e);\n        }}\n        onBlur={(e) => {\n          release(e.currentTarget);\n          onBlur?.(e);\n        }}\n        {...props}\n      />\n    );\n  },\n);\n"
+    },
+    {
+      "path": "registry/press/press.css",
+      "type": "registry:file",
+      "target": "components/moveui/press/press.css",
+      "content": "/*\n  Press: a button with weight.\n  Down: sinks to 96% in --ml-dur-tap, like a foot on the ball.\n  Release: springs back with one small overshoot (--ml-ease-settle over --ml-dur-travel).\n  Hover: turns to chrome (--ml-chrome), a sheen crosses once. Pressed: darker chrome.\n  Reduced motion: no scale, only the colour change.\n  Transform only, so no layout shift.\n*/\n.ml-press {\n  --_scale: 1;\n  appearance: none;\n  border: 0;\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5em;\n  padding: 1.05em 2em;\n  border-radius: var(--ml-radius-control);\n  background: var(--ml-ink);\n  color: var(--ml-ink-fg);\n  font-family: inherit;\n  font-weight: 500;\n  font-size: 0.8125rem;\n  line-height: 1;\n  letter-spacing: var(--ml-tracking);\n  text-transform: uppercase;\n  transform: scale(var(--_scale));\n  transition:\n    transform var(--ml-dur-travel) var(--ml-ease-settle),\n    color var(--ml-dur-quick) var(--ml-ease-out);\n  -webkit-tap-highlight-color: transparent;\n  touch-action: manipulation;\n  user-select: none;\n}\n\n\n\n.ml-press:active,\n.ml-press[data-pressed] {\n  --_scale: 0.96;\n  color: var(--ml-chrome-fg);\n  transition:\n    transform var(--ml-dur-tap) var(--ml-ease-out),\n    color var(--ml-dur-tap) var(--ml-ease-out);\n}\n\n/* Chrome on hover: the metal fades in under the label, a sheen crosses it once. */\n.ml-press { position: relative; isolation: isolate; }\n.ml-press::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: inherit;\n  background: var(--ml-chrome-sheen), var(--ml-chrome);\n  background-size: 260% 100%, 100% 100%;\n  background-position: 115% 0, 0 0;\n  box-shadow: var(--ml-chrome-edge);\n  opacity: 0;\n  transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position 0s linear var(--ml-dur-quick);\n}\n.ml-press:hover { color: var(--ml-chrome-fg); }\n.ml-press:hover::before {\n  opacity: 1;\n  background-position: -15% 0, 0 0;\n  transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position var(--ml-dur-flight) var(--ml-ease-out);\n}\n.ml-press:active::before { opacity: 1; background: var(--ml-chrome-press); }\n.ml-press[data-pressed]::before { opacity: 1; background: var(--ml-chrome-press); }\n\n.ml-press:focus-visible {\n  outline: 2px solid var(--ml-focus);\n  outline-offset: 3px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ml-press:active,\n  .ml-press[data-pressed] {\n    --_scale: 1;\n  }\n}\n"
+    }
+  ]
+}

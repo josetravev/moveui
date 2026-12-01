@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "half-time-accordion",
+  "type": "registry:component",
+  "title": "Half-time accordion",
+  "description": "FAQs, settings, details. Opens with a small settle, closes at once.",
+  "categories": [
+    "essential"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/half-time-accordion/half-time-accordion.tsx",
+      "type": "registry:component",
+      "target": "components/moveui/half-time-accordion/half-time-accordion.tsx",
+      "content": "\"use client\";\n\nimport { useId, useState, type ReactNode } from \"react\";\nimport \"./half-time-accordion.css\";\n\n/**\n * Half-time accordion: sections open with a small settle and close straight away.\n * The height animates with grid rows (0fr to 1fr), so nothing is measured in JS and nothing jumps.\n * Each header is a real button with aria-expanded; closed panels are inert so Tab skips them.\n */\ntype Item = { title: ReactNode; body: ReactNode };\n\nexport function HalfTimeAccordion({ items, multiple = false, defaultOpen = [] as number[] }: { items: Item[]; multiple?: boolean; defaultOpen?: number[] }) {\n  const [open, setOpen] = useState<number[]>(defaultOpen);\n  const base = useId();\n  const toggle = (i: number) =>\n    setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : multiple ? [...o, i] : [i]));\n\n  return (\n    <div className=\"ml-accordion\">\n      {items.map((item, i) => {\n        const isOpen = open.includes(i);\n        return (\n          <div key={i} className=\"ml-accordion__item\" data-open={isOpen ? \"\" : undefined}>\n            <h3>\n              <button\n                type=\"button\"\n                id={`${base}-h${i}`}\n                aria-expanded={isOpen}\n                aria-controls={`${base}-p${i}`}\n                className=\"ml-accordion__head\"\n                onClick={() => toggle(i)}\n              >\n                <span>{item.title}</span>\n                <span className=\"ml-accordion__mark\" aria-hidden=\"true\" />\n              </button>\n            </h3>\n            <div id={`${base}-p${i}`} role=\"region\" aria-labelledby={`${base}-h${i}`} className=\"ml-accordion__panel\" inert={!isOpen}>\n              <div className=\"ml-accordion__inner\"><div className=\"ml-accordion__pad\">{item.body}</div></div>\n            </div>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/half-time-accordion/half-time-accordion.css",
+      "type": "registry:file",
+      "target": "components/moveui/half-time-accordion/half-time-accordion.css",
+      "content": "/*\n  Half-time accordion. Open: grid rows 0fr to 1fr on --ml-dur-base with --ml-ease-settle, the content\n  rises 6px into place. Close: --ml-dur-exit, no settle. The plus turns into a minus.\n  Reduced motion: tokens make it near-instant.\n*/\n.ml-accordion { width: 100%; border-top: 1px solid var(--ml-ink); }\n.ml-accordion__item { border-bottom: 1px solid var(--ml-line); }\n.ml-accordion h3 { margin: 0; font: inherit; }\n.ml-accordion__head {\n  appearance: none;\n  width: 100%;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n  padding: 0.9rem 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  font-size: 0.875rem;\n  font-weight: 500;\n  text-transform: uppercase;\n  text-align: left;\n  cursor: pointer;\n}\n.ml-accordion__head:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }\n\n/* Plus to minus: the vertical bar folds flat */\n.ml-accordion__mark { position: relative; width: 10px; height: 10px; flex: none; }\n.ml-accordion__mark::before,\n.ml-accordion__mark::after {\n  content: \"\";\n  position: absolute;\n  inset: 4.25px 0;\n  background: currentColor;\n  transition: transform var(--ml-dur-base) var(--ml-ease-settle);\n}\n.ml-accordion__mark::after { transform: rotate(90deg); }\n[data-open] > h3 .ml-accordion__mark::after { transform: rotate(0deg); }\n\n.ml-accordion__panel {\n  display: grid;\n  grid-template-rows: 0fr;\n  transition: grid-template-rows var(--ml-dur-exit) var(--ml-ease-out);\n}\n[data-open] > .ml-accordion__panel {\n  grid-template-rows: 1fr;\n  transition: grid-template-rows var(--ml-dur-base) var(--ml-ease-settle);\n}\n.ml-accordion__inner {\n  min-height: 0;\n  overflow: hidden;\n  font-size: 0.875rem;\n  line-height: 1.45;\n  color: var(--ml-fg-muted);\n  opacity: 0;\n  transform: translateY(-6px);\n  transition: opacity var(--ml-dur-exit) var(--ml-ease-out), transform var(--ml-dur-exit) var(--ml-ease-out);\n}\n[data-open] > .ml-accordion__panel > .ml-accordion__inner {\n  opacity: 1;\n  transform: none;\n  transition: opacity var(--ml-dur-base) var(--ml-ease-out), transform var(--ml-dur-base) var(--ml-ease-settle);\n}\n/* Padding lives inside the clipped box, so closing never jumps */\n.ml-accordion__pad { padding-bottom: 1rem; }\n@media (prefers-reduced-motion: reduce) {\n  .ml-accordion__inner { transform: none; }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+/*
+  Piece page: the name in big caps, the live preview on a wide stage, then four numbered steps
+  (install, use, ask your agent, code) on hairlines, like the manifesto rules.
+*/
+.ml-piece { width: 100%; max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+
+.ml-piece__crumbs { display: flex; gap: 0.5rem; font-size: 0.8125rem; color: var(--ml-fg-muted); }
+.ml-piece__crumbs a { color: var(--ml-fg); }
+
+.ml-piece__head { padding: 3rem 0 2rem; }
+.ml-piece__title {
+  font-size: clamp(2.75rem, 7.5vw, 6rem);
+  font-weight: 500;
+  line-height: var(--ml-leading-display);
+  letter-spacing: var(--ml-tracking-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ml-piece__lede { margin-top: 1.25rem; max-width: 38rem; font-size: 1.25rem; line-height: 1.4; color: var(--ml-fg-muted); text-wrap: pretty; }
+
+.ml-piece__stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(22rem, 52vh, 34rem);
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface);
+  overflow: hidden;
+}
+/* Previews written for a square card fill the stage instead. */
+.ml-piece__stage > .ml-demo-ascii { min-height: inherit; }
+
+.ml-piece__facts { display: grid; gap: 0.25rem 2rem; margin-top: 0.75rem; }
+@media (min-width: 48rem) {
+  .ml-piece__facts { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .ml-piece__facts .ml-spec { margin-top: 1.2rem; text-align: right; }
+}
+
+.ml-piece__step { display: grid; gap: 1rem; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--ml-line); }
+.ml-piece__step h2 { display: flex; gap: 0.75rem; align-items: baseline; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.ml-piece__step h2 span { font-family: var(--font-geist-mono), ui-monospace, monospace; font-weight: 400; color: var(--ml-fg-muted); }
+.ml-piece__step > p { max-width: 38rem; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+.ml-piece__note { color: var(--ml-fg-muted); }
+.ml-piece__step code:not(pre code) {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  color: var(--ml-fg);
+}
+.ml-piece__files { display: grid; gap: 1rem; }
+
+.ml-piece__pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 5rem; }
+.ml-piece__pager a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--ml-dur-quick) var(--ml-ease-out), background-color var(--ml-dur-quick) var(--ml-ease-out);
+}
+.ml-piece__pager a:hover { border-color: var(--ml-fg-muted); background: var(--ml-surface); }
+.ml-piece__pager a:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+.ml-piece__pager a[rel="next"] { text-align: right; }
+.ml-piece__pager span { font-size: 0.75rem; font-weight: 400; color: var(--ml-fg-muted); }

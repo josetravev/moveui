@@ -1,0 +1,13 @@
+/*
+  ASCII field: fills its parent (give the parent position: relative) and never takes the pointer.
+  .is-off fades it out on --ml-dur-travel, for a toggle.
+*/
+.ml-ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity var(--ml-dur-travel) var(--ml-ease-out);
+}
+.ml-ascii.is-off { opacity: 0; }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sideline",
+  "type": "registry:component",
+  "title": "Sideline",
+  "description": "Drawers, side sheets. Runs in from the touchline, a step past its mark.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/sideline.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/sideline.css",
+      "content": "/*\n  Sideline: the sheet slides in from the edge and runs a touch past its mark before settling.\n  For drawers and side sheets. Use on a native <dialog> opened with showModal().\n  Enter: --ml-dur-travel with --ml-ease-settle. Exit: --ml-dur-exit, straight out.\n  The sheet bleeds past the screen edge (--_bleed) so the overshoot never shows a gap.\n  Reduced motion: opacity only.\n*/\n.ml-sideline {\n  --_bleed: 40px;\n  --_from: translateX(100%);\n  transform: var(--_from);\n  transition:\n    transform var(--ml-dur-exit) var(--ml-ease-out),\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n/* Layout: pinned to the right edge, full height. dialog.* so a CSS reset or your own dialog styles can't undo it. */\ndialog.ml-sideline {\n  margin: 0 calc(var(--_bleed) * -1) 0 auto;\n  padding-right: var(--_bleed);\n  height: 100dvh;\n  max-height: none;\n}\n.ml-sideline[open] {\n  transform: none;\n  transition:\n    transform var(--ml-dur-travel) var(--ml-ease-settle),\n    opacity var(--ml-dur-quick) var(--ml-ease-out),\n    overlay var(--ml-dur-travel) allow-discrete,\n    display var(--ml-dur-travel) allow-discrete;\n}\n@starting-style {\n  .ml-sideline[open] { transform: var(--_from); }\n}\n.ml-sideline::backdrop {\n  background: oklch(0.2 0 0 / 0);\n  transition:\n    background-color var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-sideline[open]::backdrop {\n  background: oklch(0.2 0 0 / 0.3);\n  transition-duration: var(--ml-dur-base);\n}\n@starting-style {\n  .ml-sideline[open]::backdrop { background: oklch(0.2 0 0 / 0); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-sideline { --_from: none; opacity: 0; }\n  .ml-sideline[open] { opacity: 1; }\n  @starting-style { .ml-sideline[open] { opacity: 0; } }\n}\n"
+    }
+  ]
+}

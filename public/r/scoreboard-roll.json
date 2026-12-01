@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scoreboard-roll",
+  "type": "registry:component",
+  "title": "Scoreboard roll",
+  "description": "Counters, prices, stats. Digits roll in one after another, like a stadium board.",
+  "categories": [
+    "text"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/scoreboard-roll/scoreboard-roll.tsx",
+      "type": "registry:component",
+      "target": "components/moveui/scoreboard-roll/scoreboard-roll.tsx",
+      "content": "import type { HTMLAttributes } from \"react\";\nimport \"./scoreboard-roll.css\";\n\n/**\n * Scoreboard roll: a number that rolls digit by digit, like a stadium board.\n * Each digit is a strip of 0 to 9 that slides to its value; the digits start one after another\n * from the right (--ml-stagger-digit), so a 9 turning into 10 reads like a real board.\n * Columns are keyed from the right, so they keep their place when the number grows.\n * Screen readers get the plain value. No JS: it is just CSS transforms.\n */\ntype Props = HTMLAttributes<HTMLSpanElement> & {\n  value: number;\n  format?: (n: number) => string;\n};\n\nconst DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nexport function ScoreboardRoll({ value, format = (n) => n.toLocaleString(\"en-GB\"), className, ...props }: Props) {\n  const text = format(value);\n  const chars = [...text];\n  return (\n    <span className={[\"ml-roll\", className].filter(Boolean).join(\" \")} {...props}>\n      <span className=\"ml-roll__sr\">{text}</span>\n      <span className=\"ml-roll__board\" aria-hidden=\"true\">\n        {chars.map((ch, i) => {\n          const fromRight = chars.length - 1 - i;\n          const d = Number(ch);\n          if (Number.isNaN(d) || ch === \" \") {\n            return <span key={`s${fromRight}`} className=\"ml-roll__sep\">{ch}</span>;\n          }\n          return (\n            <span key={`d${fromRight}`} className=\"ml-roll__digit\" style={{ [\"--d\" as string]: d, [\"--n\" as string]: fromRight }}>\n              <span className=\"ml-roll__strip\">\n                {DIGITS.map((n) => <span key={n}>{n}</span>)}\n              </span>\n            </span>\n          );\n        })}\n      </span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/scoreboard-roll/scoreboard-roll.css",
+      "type": "registry:file",
+      "target": "components/moveui/scoreboard-roll/scoreboard-roll.css",
+      "content": "/*\n  Scoreboard roll. Each digit strip slides to its value on --ml-dur-travel with --ml-ease-settle,\n  starting --ml-stagger-digit after the digit to its right. Reduced motion: tokens make it a quick swap.\n*/\n.ml-roll {\n  --ml-stagger-digit: 40ms;\n  --_h: 1.2em; /* each digit gets a little headroom, so tall bold glyphs are never cropped */\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n.ml-roll__sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n.ml-roll__board { display: inline-flex; }\n.ml-roll__digit {\n  display: inline-block;\n  height: var(--_h);\n  margin-block: calc((1em - var(--_h)) / 2); /* the headroom takes no extra space in the line */\n  /* Room at the sides too: with tight letter-spacing a glyph overhangs its box, and the edge mask\n     below would cut the overhang off. The negative margin keeps the layout exactly as before. */\n  padding-inline: 0.15em;\n  margin-inline: -0.15em;\n  /* Clip only top and bottom: sideways the glyph may overhang (tight letter-spacing) */\n  overflow-x: visible;\n  overflow-y: clip;\n  /* the mask softens the top and bottom edge like a board window, only inside the headroom */\n  mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent);\n}\n.ml-roll__strip {\n  display: flex;\n  flex-direction: column;\n  transform: translateY(calc(var(--d) * -1 * var(--_h)));\n  transition: transform var(--ml-dur-travel) var(--ml-ease-settle) calc(var(--n) * var(--ml-stagger-digit));\n}\n.ml-roll__strip > span { height: var(--_h); line-height: var(--_h); display: block; text-align: center; }\n@media (prefers-reduced-motion: reduce) {\n  .ml-roll { --ml-stagger-digit: 0ms; }\n}\n"
+    }
+  ]
+}

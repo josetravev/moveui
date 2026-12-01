@@ -1,0 +1,73 @@
+/*
+  Code block: a 1px line box, the title and the copy button on a bar, mono text, no highlighting.
+  Long files cap at 28rem and scroll inside (the pre takes focus, so the keyboard can scroll it too).
+*/
+.ml-code {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface);
+}
+.ml-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+  border-bottom: 1px solid var(--ml-line);
+}
+.ml-code__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--ml-fg-muted);
+}
+.ml-code__pre {
+  margin: 0;
+  padding: 0.9rem 0.85rem 1rem;
+  overflow: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+}
+.ml-code[data-tall] .ml-code__pre { max-height: 28rem; }
+.ml-code[data-wrap] .ml-code__pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ml-code__pre:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: -2px; }
+
+/* Copy: ink on the bar, the "Copied" label rises in. Both labels share one cell, so the width holds. */
+.ml-copy {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  height: 28px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius-control);
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--ml-dur-quick) var(--ml-ease-out), transform var(--ml-dur-tap) var(--ml-ease-out);
+}
+.ml-copy:hover { border-color: var(--ml-fg-muted); }
+.ml-copy:active { transform: scale(0.96); }
+.ml-copy:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
+.ml-copy > span:not(.sr-only) {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: opacity var(--ml-dur-quick) var(--ml-ease-out), translate var(--ml-dur-quick) var(--ml-ease-out);
+}
+.ml-copy__done { opacity: 0; translate: 0 0.4em; color: var(--ml-win-fg); }
+.ml-copy[data-done] .ml-copy__label { opacity: 0; translate: 0 -0.4em; }
+.ml-copy[data-done] .ml-copy__done { opacity: 1; translate: 0 0; }

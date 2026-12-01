@@ -1,0 +1,590 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "moveui",
+  "homepage": "https://moveui-red.vercel.app",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:file",
+      "title": "Move UI tokens",
+      "files": [
+        {
+          "path": "styles/tokens.css",
+          "type": "registry:file",
+          "target": "components/moveui/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "type": "registry:component",
+      "title": "Press",
+      "description": "Buttons, primary actions. Sinks under your foot, springs back off it.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/press/press.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/press/press.tsx"
+        },
+        {
+          "path": "registry/press/press.css",
+          "type": "registry:file",
+          "target": "components/moveui/press/press.css"
+        }
+      ]
+    },
+    {
+      "name": "liquid-tabs",
+      "type": "registry:component",
+      "title": "Liquid tabs",
+      "description": "Tabs, segmented controls. Stretches into the next lane, then pulls its tail in.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/liquid-tabs/liquid-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/liquid-tabs/liquid-tabs.tsx"
+        },
+        {
+          "path": "registry/liquid-tabs/liquid-tabs.css",
+          "type": "registry:file",
+          "target": "components/moveui/liquid-tabs/liquid-tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "spring-trail",
+      "type": "registry:component",
+      "title": "Spring trail",
+      "description": "Lists, menus, sidebars. The leader takes the line, the pack chases and closes up.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/spring-trail/spring-trail.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/spring-trail/spring-trail.tsx"
+        },
+        {
+          "path": "registry/spring-trail/spring-trail.css",
+          "type": "registry:file",
+          "target": "components/moveui/spring-trail/spring-trail.css"
+        }
+      ]
+    },
+    {
+      "name": "whistle-toast",
+      "type": "registry:component",
+      "title": "Whistle toast",
+      "description": "Toasts, notifications. Drops in and lands with a small squash.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/whistle-toast/whistle-toast.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/whistle-toast/whistle-toast.tsx"
+        },
+        {
+          "path": "registry/whistle-toast/whistle-toast.css",
+          "type": "registry:file",
+          "target": "components/moveui/whistle-toast/whistle-toast.css"
+        }
+      ]
+    },
+    {
+      "name": "half-time-accordion",
+      "type": "registry:component",
+      "title": "Half-time accordion",
+      "description": "FAQs, settings, details. Opens with a small settle, closes at once.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/half-time-accordion/half-time-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/half-time-accordion/half-time-accordion.tsx"
+        },
+        {
+          "path": "registry/half-time-accordion/half-time-accordion.css",
+          "type": "registry:file",
+          "target": "components/moveui/half-time-accordion/half-time-accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "swing",
+      "type": "registry:component",
+      "title": "Swing",
+      "description": "Send buttons. Pulls back a little, follows through.",
+      "categories": [
+        "essential"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/swing/swing.css",
+          "type": "registry:file",
+          "target": "components/moveui/swing/swing.css"
+        }
+      ]
+    },
+    {
+      "name": "dribble",
+      "type": "registry:component",
+      "title": "Dribble",
+      "description": "Loaders, AI thinking. A ball kept bouncing on the beat.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/dribble/dribble.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/dribble/dribble.tsx"
+        },
+        {
+          "path": "registry/dribble/dribble.css",
+          "type": "registry:file",
+          "target": "components/moveui/dribble/dribble.css"
+        }
+      ]
+    },
+    {
+      "name": "play-by-play",
+      "type": "registry:component",
+      "title": "Play-by-play",
+      "description": "AI reasoning, activity logs. Each moment drops into the commentary, then folds away.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json",
+        "https://moveui-red.vercel.app/r/dribble.json"
+      ],
+      "files": [
+        {
+          "path": "registry/play-by-play/play-by-play.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/play-by-play/play-by-play.tsx"
+        },
+        {
+          "path": "registry/play-by-play/play-by-play.css",
+          "type": "registry:file",
+          "target": "components/moveui/play-by-play/play-by-play.css"
+        }
+      ]
+    },
+    {
+      "name": "line-up",
+      "type": "registry:component",
+      "title": "Line-up",
+      "description": "Agent tasks, uploads, jobs. A miss lunges and recovers, a goal pops.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/line-up/line-up.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/line-up/line-up.tsx"
+        },
+        {
+          "path": "registry/line-up/line-up.css",
+          "type": "registry:file",
+          "target": "components/moveui/line-up/line-up.css"
+        }
+      ]
+    },
+    {
+      "name": "ascii-field",
+      "type": "registry:component",
+      "title": "ASCII field",
+      "description": "Hero backgrounds. Floodlight drifting over the pitch, drawn as balls, rackets and kit.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ascii-field/ascii-field.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/ascii-field/ascii-field.tsx"
+        },
+        {
+          "path": "registry/ascii-field/ascii-field.css",
+          "type": "registry:file",
+          "target": "components/moveui/ascii-field/ascii-field.css"
+        }
+      ]
+    },
+    {
+      "name": "rolling-ball",
+      "type": "registry:component",
+      "title": "Rolling ball",
+      "description": "Cursor, pointer feedback. Rolls by the distance it travels.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/rolling-ball/rolling-ball.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/rolling-ball/rolling-ball.tsx"
+        },
+        {
+          "path": "registry/rolling-ball/rolling-ball.css",
+          "type": "registry:file",
+          "target": "components/moveui/rolling-ball/rolling-ball.css"
+        }
+      ]
+    },
+    {
+      "name": "kick-off",
+      "type": "registry:component",
+      "title": "Kick-off",
+      "description": "Calls to action, submit. Curls into the top corner, the net bulges.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json",
+        "https://moveui-red.vercel.app/r/rolling-ball.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kick-off/kick-off.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/kick-off/kick-off.tsx"
+        },
+        {
+          "path": "registry/kick-off/kick-off.css",
+          "type": "registry:file",
+          "target": "components/moveui/kick-off/kick-off.css"
+        }
+      ]
+    },
+    {
+      "name": "zero-g-card",
+      "type": "registry:component",
+      "title": "Zero-g card",
+      "description": "Product cards, showcases. Weightless: thrown, it floats, spins and drifts home.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/zero-g-card/zero-g-card.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/zero-g-card/zero-g-card.tsx"
+        },
+        {
+          "path": "registry/zero-g-card/zero-g-card.css",
+          "type": "registry:file",
+          "target": "components/moveui/zero-g-card/zero-g-card.css"
+        }
+      ]
+    },
+    {
+      "name": "scoreboard-roll",
+      "type": "registry:component",
+      "title": "Scoreboard roll",
+      "description": "Counters, prices, stats. Digits roll in one after another, like a stadium board.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/scoreboard-roll/scoreboard-roll.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/scoreboard-roll/scoreboard-roll.tsx"
+        },
+        {
+          "path": "registry/scoreboard-roll/scoreboard-roll.css",
+          "type": "registry:file",
+          "target": "components/moveui/scoreboard-roll/scoreboard-roll.css"
+        }
+      ]
+    },
+    {
+      "name": "drop",
+      "type": "registry:component",
+      "title": "Drop",
+      "description": "Dropdowns, selects. The drop ball: falls from the trigger and settles.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/drop.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/drop.css"
+        }
+      ]
+    },
+    {
+      "name": "pop",
+      "type": "registry:component",
+      "title": "Pop",
+      "description": "Popovers, context menus. The pop-up: grows out of the trigger with a little weight.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/pop.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/pop.css"
+        }
+      ]
+    },
+    {
+      "name": "whistle",
+      "type": "registry:component",
+      "title": "Whistle",
+      "description": "Tooltips. The referee's whistle: a quick lift, no bounce.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/whistle.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/whistle.css"
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "type": "registry:component",
+      "title": "Header",
+      "description": "Modals, confirms. Rises to meet it and lands.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/header.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/header.css"
+        }
+      ]
+    },
+    {
+      "name": "sideline",
+      "type": "registry:component",
+      "title": "Sideline",
+      "description": "Drawers, side sheets. Runs in from the touchline, a step past its mark.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/sideline.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/sideline.css"
+        }
+      ]
+    },
+    {
+      "name": "huddle",
+      "type": "registry:component",
+      "title": "Huddle",
+      "description": "Menus, command palettes. The team gathers, then takes positions one by one.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/surfaces/huddle.css",
+          "type": "registry:file",
+          "target": "components/moveui/surfaces/huddle.css"
+        }
+      ]
+    },
+    {
+      "name": "serve",
+      "type": "registry:component",
+      "title": "Serve",
+      "description": "Banners, announcements. Rises, hangs at the top for a beat, comes down hard.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/serve/serve.css",
+          "type": "registry:file",
+          "target": "components/moveui/serve/serve.css"
+        }
+      ]
+    },
+    {
+      "name": "slam-dunk",
+      "type": "registry:component",
+      "title": "Slam dunk",
+      "description": "Important notifications. Comes down from above, hits, the rim shakes.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/slam-dunk/slam-dunk.css",
+          "type": "registry:file",
+          "target": "components/moveui/slam-dunk/slam-dunk.css"
+        }
+      ]
+    },
+    {
+      "name": "relay",
+      "type": "registry:component",
+      "title": "Relay",
+      "description": "Steps, page changes. One step hands the baton to the next.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/relay/relay.tsx",
+          "type": "registry:component",
+          "target": "components/moveui/relay/relay.tsx"
+        },
+        {
+          "path": "registry/relay/relay.css",
+          "type": "registry:file",
+          "target": "components/moveui/relay/relay.css"
+        }
+      ]
+    },
+    {
+      "name": "strike",
+      "type": "registry:component",
+      "title": "Strike",
+      "description": "Bulk delete, clear all. Comes in fast and the items scatter.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/strike/strike.css",
+          "type": "registry:file",
+          "target": "components/moveui/strike/strike.css"
+        }
+      ]
+    },
+    {
+      "name": "dive",
+      "type": "registry:component",
+      "title": "Dive",
+      "description": "Content that expands. Goes in head first and comes up.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/dive/dive.css",
+          "type": "registry:file",
+          "target": "components/moveui/dive/dive.css"
+        }
+      ]
+    },
+    {
+      "name": "spike",
+      "type": "registry:component",
+      "title": "Spike",
+      "description": "Move to another list. Jumps and hits it down on the diagonal.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "https://moveui-red.vercel.app/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/spike/spike.ts",
+          "type": "registry:component",
+          "target": "components/moveui/spike/spike.ts"
+        },
+        {
+          "path": "registry/spike/spike.css",
+          "type": "registry:file",
+          "target": "components/moveui/spike/spike.css"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pop",
+  "type": "registry:component",
+  "title": "Pop",
+  "description": "Popovers, context menus. The pop-up: grows out of the trigger with a little weight.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/pop.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/pop.css",
+      "content": "/*\n  Pop: the surface grows out of its trigger with a little weight. For popovers and context menus.\n  Enter: --ml-dur-base with --ml-ease-settle (one small overshoot). Exit: --ml-dur-exit, straight back in.\n  Works on a native [popover] or [data-open]. --ml-origin = the corner nearest the trigger.\n  Reduced motion: opacity only.\n*/\n.ml-pop {\n  --_from: scale(0.88);\n  transform-origin: var(--ml-origin, top left);\n  opacity: 0;\n  transform: var(--_from);\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    transform var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-pop:popover-open,\n.ml-pop[data-open] {\n  opacity: 1;\n  transform: none;\n  transition:\n    opacity var(--ml-dur-tap) var(--ml-ease-out),\n    transform var(--ml-dur-base) var(--ml-ease-settle),\n    overlay var(--ml-dur-base) allow-discrete,\n    display var(--ml-dur-base) allow-discrete;\n}\n@starting-style {\n  .ml-pop:popover-open,\n  .ml-pop[data-open] { opacity: 0; transform: var(--_from); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-pop { --_from: none; }\n}\n"
+    }
+  ]
+}

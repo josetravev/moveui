@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spike",
+  "type": "registry:component",
+  "title": "Spike",
+  "description": "Move to another list. Jumps and hits it down on the diagonal.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/spike/spike.ts",
+      "type": "registry:component",
+      "target": "components/moveui/spike/spike.ts",
+      "content": "import \"./spike.css\";\n\n/**\n * Spike (volleyball): call after an item has moved to another list, with the rect it had before the move.\n * Sets the jump distance (--dx, --dy, and --_tilt for the side it is hit to) and plays the spike.\n *\n *   const from = el.getBoundingClientRect();   // before the move\n *   ...move it (re-render)...\n *   spike(newEl, from);                         // in a layout effect\n */\nexport function spike(el: HTMLElement, from: DOMRect) {\n  const to = el.getBoundingClientRect();\n  const dx = from.left - to.left, dy = from.top - to.top;\n  el.style.setProperty(\"--dx\", `${dx}px`);\n  el.style.setProperty(\"--dy\", `${dy}px`);\n  el.style.setProperty(\"--_tilt\", dx > 0 ? \"1\" : \"-1\");\n  el.classList.add(\"ml-spike\");\n  el.removeAttribute(\"data-spike\");\n  void el.offsetWidth; // restart if it was mid-flight\n  el.setAttribute(\"data-spike\", \"\");\n  el.addEventListener(\"animationend\", () => el.removeAttribute(\"data-spike\"), { once: true });\n}\n"
+    },
+    {
+      "path": "registry/spike/spike.css",
+      "type": "registry:file",
+      "target": "components/moveui/spike/spike.css",
+      "content": "/*\n  Spike (volleyball): jumps, then hits it down on the diagonal. For moving an item to another list.\n  Use spike(el, from) from spike.ts after the item has moved: it measures the jump and sets [data-spike].\n  The item rises off its old place, hangs, then comes down hard into the new one with a small squash.\n  Reduced motion: it simply appears in its new place with a fade.\n*/\n.ml-spike[data-spike] {\n  position: relative;\n  z-index: 2;\n  animation: ml-spike var(--ml-dur-flight) both;\n}\n@keyframes ml-spike {\n  0% { transform: translate(var(--dx), var(--dy)); box-shadow: 0 0 0 transparent; animation-timing-function: var(--ml-ease-out); }\n  /* the jump: straight up off the floor */\n  30% { transform: translate(calc(var(--dx) * 0.92), calc(var(--dy) - 26px)) scale(1.05) rotate(calc(var(--_tilt, 1) * -2deg)); box-shadow: 0 14px 24px -12px oklch(0 0 0 / 0.35); animation-timing-function: cubic-bezier(0.65, 0, 1, 0.5); }\n  /* the hit: down on the diagonal, squash on landing */\n  68% { transform: translate(0, 0) scale(var(--ml-impact-x), var(--ml-impact-y)); box-shadow: 0 0 0 transparent; animation-timing-function: var(--ml-ease-out); }\n  84% { transform: translateY(-2px) scale(calc(2 - var(--ml-impact-x)), calc(2 - var(--ml-impact-y))); }\n  100% { transform: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  @keyframes ml-spike { from { opacity: 0; } to { opacity: 1; } }\n}\n"
+    }
+  ]
+}

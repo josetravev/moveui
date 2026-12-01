@@ -138,6 +138,14 @@
 .ml-play dt { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.6875rem; line-height: 1.6; text-transform: uppercase; color: var(--ml-fg-muted); }
 .ml-play dd { margin: 0; }
 .ml-spec { margin-top: 0.6rem; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.6875rem; line-height: 1.5; color: var(--ml-fg-muted); }
+/* Card links: the name opens the piece page; "Get code" says what's there and nudges on hover. */
+.ml-card__name { color: inherit; text-decoration: none; }
+.ml-card__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ml-card__get { flex: none; font-size: 0.75rem; color: var(--ml-fg-muted); text-decoration: none; transition: color var(--ml-dur-quick) var(--ml-ease-out); }
+.ml-card__get span { display: inline-block; transition: translate var(--ml-dur-quick) var(--ml-ease-out); }
+.ml-card__get:hover { color: var(--ml-fg); }
+.ml-card__get:hover span { translate: 3px 0; }
+.ml-card__name:focus-visible, .ml-card__get:focus-visible { outline: 2px solid var(--ml-focus); outline-offset: 2px; }
 
 /* Next on the pitch: the sport transitions in training */
 .ml-next { margin-top: 5rem; }
@@ -214,5 +222,6 @@
 .ml-demo-ascii { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%; display: grid; place-items: center; border-radius: inherit; color: white; background: var(--ml-night); }
 .ml-demo-ascii::before { content: ""; position: absolute; inset: -20%; z-index: -2; background: radial-gradient(40% 50% at 25% 30%, oklch(0.55 0.04 230 / 0.9), transparent 70%), radial-gradient(35% 45% at 75% 20%, oklch(0.78 0.02 230 / 0.7), transparent 70%), radial-gradient(50% 60% at 60% 80%, oklch(0.3 0.03 220), transparent 75%), var(--ml-night); filter: blur(30px); animation: ml-drift 24s ease-in-out infinite alternate; }
 .ml-demo-ascii__title { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; line-height: var(--ml-leading-display); letter-spacing: var(--ml-tracking-display); text-transform: uppercase; text-align: center; }
+.ml-demo-ascii .ml-ascii { z-index: -1; }
 .ml-demo-ascii .ml-hero__toggle { right: 1rem; bottom: 1rem; }
 @media (prefers-reduced-motion: reduce) { .ml-demo-ascii::before { animation: none; } }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "whistle",
+  "type": "registry:component",
+  "title": "Whistle",
+  "description": "Tooltips. The referee's whistle: a quick lift, no bounce.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/whistle.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/whistle.css",
+      "content": "/*\n  Whistle: a quick lift and fade, no bounce. For tooltips.\n  Waits --ml-delay-hint before showing (so passing the pointer over things stays quiet),\n  never waits before hiding. Enter --ml-dur-quick, exit --ml-dur-tap.\n  CSS only: put .ml-whistle inside a .ml-whistle-host (shows on hover and keyboard focus),\n  or toggle [data-open] / use a native [popover]. Reduced motion: opacity only.\n*/\n.ml-whistle {\n  --_from: translateY(4px);\n  opacity: 0;\n  transform: var(--_from);\n  pointer-events: none;\n  transition:\n    opacity var(--ml-dur-tap) var(--ml-ease-out),\n    transform var(--ml-dur-tap) var(--ml-ease-out),\n    overlay var(--ml-dur-tap) allow-discrete,\n    display var(--ml-dur-tap) allow-discrete;\n}\n.ml-whistle-host:hover > .ml-whistle,\n.ml-whistle-host:has(:focus-visible) > .ml-whistle,\n.ml-whistle:popover-open,\n.ml-whistle[data-open] {\n  opacity: 1;\n  transform: none;\n  transition:\n    opacity var(--ml-dur-quick) var(--ml-ease-out) var(--ml-delay-hint),\n    transform var(--ml-dur-quick) var(--ml-ease-out) var(--ml-delay-hint),\n    overlay var(--ml-dur-quick) allow-discrete var(--ml-delay-hint),\n    display var(--ml-dur-quick) allow-discrete var(--ml-delay-hint);\n}\n@starting-style {\n  .ml-whistle:popover-open,\n  .ml-whistle[data-open] { opacity: 0; transform: var(--_from); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-whistle { --_from: none; }\n}\n"
+    }
+  ]
+}

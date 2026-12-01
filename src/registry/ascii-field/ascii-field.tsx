@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import "./ascii-field.css";
 
 /**
  * ASCII field: a WebGL layer that draws slow drifting light as sport pictograms (dots, balls, rackets,

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "serve",
+  "type": "registry:component",
+  "title": "Serve",
+  "description": "Banners, announcements. Rises, hangs at the top for a beat, comes down hard.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/serve/serve.css",
+      "type": "registry:file",
+      "target": "components/moveui/serve/serve.css",
+      "content": "/*\n  Serve (tennis): the toss and the hit. For banners and announcements.\n  In (--ml-dur-flight): rises past its place, hangs at the top for a beat, comes down hard and\n  squashes a little on contact. Out (--ml-dur-exit): lifts and fades, no bounce.\n  Put .ml-serve on any element that you show with [data-open], a native [popover], or simply mount\n  (add [data-open] when it mounts). Reduced motion: a plain fade.\n*/\n.ml-serve {\n  opacity: 0;\n  translate: 0 -6px;\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    translate var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-serve[data-open],\n.ml-serve:popover-open {\n  opacity: 1;\n  translate: 0 0;\n  transform-origin: 50% 100%;\n  animation: ml-serve-in var(--ml-dur-flight) both;\n}\n@keyframes ml-serve-in {\n  /* the toss: up past its place */\n  0% { opacity: 0; transform: translateY(18px) scale(0.97); animation-timing-function: var(--ml-ease-out); }\n  32% { opacity: 1; transform: translateY(-10px); animation-timing-function: linear; }\n  /* the hang at the top of the toss */\n  52% { transform: translateY(-11px); animation-timing-function: cubic-bezier(0.6, 0, 0.95, 0.4); }\n  /* the hit: down hard, squash on contact */\n  70% { transform: translateY(0) scale(var(--ml-impact-x), var(--ml-impact-y)); animation-timing-function: var(--ml-ease-out); }\n  84% { transform: translateY(-2px) scale(calc(2 - var(--ml-impact-x)), calc(2 - var(--ml-impact-y))); }\n  100% { opacity: 1; transform: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-serve { translate: none; }\n  @keyframes ml-serve-in { from { opacity: 0; } to { opacity: 1; } }\n}\n"
+    }
+  ]
+}

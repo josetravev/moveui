@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "huddle",
+  "type": "registry:component",
+  "title": "Huddle",
+  "description": "Menus, command palettes. The team gathers, then takes positions one by one.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/huddle.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/huddle.css",
+      "content": "/*\n  Huddle: the menu opens and its items come in one after another, like a team taking positions.\n  For menus and command palettes. Items need --i (0, 1, 2...) in their style.\n  Enter: the surface fades in on --ml-dur-quick, each item rises on --ml-dur-base with --ml-ease-settle,\n  --ml-stagger apart. Exit: everything leaves together on --ml-dur-exit, no stagger.\n  Works on a native [popover] or [data-open]. Reduced motion: opacity only, no stagger.\n*/\n.ml-huddle {\n  opacity: 0;\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-huddle > * {\n  --_from: translateY(-6px);\n  opacity: 0;\n  transform: var(--_from);\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    transform var(--ml-dur-exit) var(--ml-ease-out);\n}\n.ml-huddle:popover-open,\n.ml-huddle[data-open] {\n  opacity: 1;\n  transition:\n    opacity var(--ml-dur-quick) var(--ml-ease-out),\n    overlay var(--ml-dur-base) allow-discrete,\n    display var(--ml-dur-base) allow-discrete;\n}\n.ml-huddle:popover-open > *,\n.ml-huddle[data-open] > * {\n  opacity: 1;\n  transform: none;\n  transition:\n    opacity var(--ml-dur-quick) var(--ml-ease-out) calc(var(--i, 0) * var(--ml-stagger)),\n    transform var(--ml-dur-base) var(--ml-ease-settle) calc(var(--i, 0) * var(--ml-stagger));\n}\n@starting-style {\n  .ml-huddle:popover-open,\n  .ml-huddle[data-open] { opacity: 0; }\n  .ml-huddle:popover-open > *,\n  .ml-huddle[data-open] > * { opacity: 0; transform: var(--_from); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-huddle > * { --_from: none; }\n}\n"
+    }
+  ]
+}

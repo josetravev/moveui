@@ -4,7 +4,10 @@
   "private": true,
   "license": "MIT",
   "scripts": {
+    "registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-registry.mts",
+    "predev": "npm run registry",
     "dev": "next dev",
+    "prebuild": "npm run registry",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

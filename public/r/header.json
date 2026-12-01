@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "header",
+  "type": "registry:component",
+  "title": "Header",
+  "description": "Modals, confirms. Rises to meet it and lands.",
+  "categories": [
+    "surfaces"
+  ],
+  "registryDependencies": [
+    "https://moveui-red.vercel.app/r/tokens.json"
+  ],
+  "files": [
+    {
+      "path": "registry/surfaces/header.css",
+      "type": "registry:file",
+      "target": "components/moveui/surfaces/header.css",
+      "content": "/*\n  Header: the dialog rises into place and lands, the page behind dims. For modals and confirms.\n  Use on a native <dialog> opened with showModal(). Enter: --ml-dur-travel with --ml-ease-settle.\n  Exit: --ml-dur-exit, drops back without a bounce. The backdrop fades on --ml-dur-base.\n  Reduced motion: opacity only.\n*/\n.ml-header {\n  --_from: translateY(24px) scale(0.97);\n  opacity: 0;\n  transform: var(--_from);\n  transition:\n    opacity var(--ml-dur-exit) var(--ml-ease-out),\n    transform var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n/* Keeps the native centring even under CSS resets (Tailwind sets margin: 0 on everything). */\ndialog.ml-header { margin: auto; }\n.ml-header[open] {\n  opacity: 1;\n  transform: none;\n  transition:\n    opacity var(--ml-dur-quick) var(--ml-ease-out),\n    transform var(--ml-dur-travel) var(--ml-ease-settle),\n    overlay var(--ml-dur-travel) allow-discrete,\n    display var(--ml-dur-travel) allow-discrete;\n}\n@starting-style {\n  .ml-header[open] { opacity: 0; transform: var(--_from); }\n}\n.ml-header::backdrop {\n  background: oklch(0.2 0 0 / 0);\n  transition:\n    background-color var(--ml-dur-exit) var(--ml-ease-out),\n    overlay var(--ml-dur-exit) allow-discrete,\n    display var(--ml-dur-exit) allow-discrete;\n}\n.ml-header[open]::backdrop {\n  background: oklch(0.2 0 0 / 0.4);\n  transition-duration: var(--ml-dur-base);\n}\n@starting-style {\n  .ml-header[open]::backdrop { background: oklch(0.2 0 0 / 0); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ml-header { --_from: none; }\n}\n"
+    }
+  ]
+}
