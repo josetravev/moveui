@@ -19,12 +19,17 @@
   --ml-accent-press: oklch(0.4 0.15 267.8);
   --ml-night: oklch(0.278 0.021 269.3);
   /* Chrome: the brand's highlight (the "M." mark, the ball). Hover and active states of ink buttons
-     turn to polished metal: a banded gradient, a light sheen that crosses on hover, ink text.
-     Bands stay light enough for ink text to keep at least 4.5:1 contrast. */
-  --ml-chrome: linear-gradient(180deg, oklch(0.98 0 0) 0%, oklch(0.91 0.004 260) 28%, oklch(0.78 0.01 260) 47%, oklch(0.74 0.012 260) 53%, oklch(0.87 0.006 260) 72%, oklch(0.97 0 0) 100%);
-  --ml-chrome-press: linear-gradient(180deg, oklch(0.88 0.004 260) 0%, oklch(0.8 0.008 260) 30%, oklch(0.7 0.012 260) 50%, oklch(0.78 0.008 260) 72%, oklch(0.9 0.002 260) 100%);
-  --ml-chrome-sheen: linear-gradient(110deg, transparent 32%, oklch(1 0 0 / 0.8) 46%, oklch(1 0 0 / 0.15) 54%, transparent 64%);
-  --ml-chrome-edge: inset 0 0 0 1px oklch(0.45 0.01 260 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.9);
+     turn to polished metal: soft light from the top left, a wide low reflection, no hard band, so it
+     reads as metal at any size, from a button to a banner. A sheen crosses on hover. Ink text.
+     Everything stays light enough for ink text to keep well over 4.5:1 contrast. */
+  --ml-chrome:
+    radial-gradient(120% 90% at 22% 0%, oklch(1 0 0 / 0.7), transparent 60%),
+    linear-gradient(180deg, oklch(0.97 0.002 260) 0%, oklch(0.93 0.004 260) 38%, oklch(0.875 0.007 260) 64%, oklch(0.9 0.005 260) 84%, oklch(0.95 0.003 260) 100%);
+  --ml-chrome-press:
+    radial-gradient(120% 90% at 22% 0%, oklch(1 0 0 / 0.35), transparent 60%),
+    linear-gradient(180deg, oklch(0.9 0.004 260) 0%, oklch(0.86 0.006 260) 40%, oklch(0.81 0.008 260) 66%, oklch(0.84 0.006 260) 86%, oklch(0.89 0.004 260) 100%);
+  --ml-chrome-sheen: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 0.45) 48%, transparent 66%);
+  --ml-chrome-edge: inset 0 0 0 1px oklch(0.45 0.01 260 / 0.25), inset 0 1px 0 oklch(1 0 0 / 0.8);
   --ml-chrome-fg: oklch(0.211 0.003 17.4);
   --ml-focus: oklch(0.467 0.164 267.8);
   /* Status: pitch green for done, a clear red for a miss. Used by the agent pieces. */

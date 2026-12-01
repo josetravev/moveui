@@ -53,8 +53,8 @@
   z-index: -1;
   border-radius: inherit;
   background: var(--ml-chrome-sheen), var(--ml-chrome);
-  background-size: 260% 100%, 100% 100%;
-  background-position: 115% 0, 0 0;
+  background-size: 260% 100%, 100% 100%, 100% 100%; /* sheen, then the two chrome layers */
+  background-position: 115% 0, 0 0, 0 0;
   box-shadow: var(--ml-chrome-edge);
   opacity: 0;
   transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position 0s linear var(--ml-dur-quick);
@@ -62,7 +62,7 @@
 .ml-press:hover { color: var(--ml-chrome-fg); }
 .ml-press:hover::before {
   opacity: 1;
-  background-position: -15% 0, 0 0;
+  background-position: -15% 0, 0 0, 0 0;
   transition: opacity var(--ml-dur-quick) var(--ml-ease-out), background-position var(--ml-dur-flight) var(--ml-ease-out);
 }
 .ml-press:active::before { opacity: 1; background: var(--ml-chrome-press); }
