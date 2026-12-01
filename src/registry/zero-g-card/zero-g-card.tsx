@@ -43,7 +43,7 @@ export function ZeroGCard({ children, label = "Floating object", onTap, classNam
       body.style.transform = `translate(${s.x.toFixed(1)}px, ${(s.y + bob).toFixed(1)}px) rotate(${(s.r + sway).toFixed(2)}deg)`;
     };
     const step = (t: number) => {
-      const f = Math.min((t - last) / (1000 / 60), 2); // frames elapsed at 60fps
+      const f = Math.max(0, Math.min((t - last) / (1000 / 60), 2)); // frames elapsed at 60fps, never negative
       last = t;
       if (!held) {
         // Weak pull to the middle and little drag: it drifts for a while before settling.

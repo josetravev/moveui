@@ -33,7 +33,9 @@ export function RollingBall({ hot = HOT }: { hot?: string }) {
     let over = 1, down = false, raf = 0, last = 0, seen = false, spin = 0;
 
     const step = (t: number) => {
-      const dt = Math.min((t - last) / 1000, 1 / 30);
+      // The first frame after a rest compares the frame time with performance.now(), which can be a
+      // little later: never step backwards, or the spring blows up.
+      const dt = Math.max(0, Math.min((t - last) / 1000, 1 / 30));
       last = t;
       G.s = over * (down ? 0.85 : 1);
       const px = S.x, py = S.y;
