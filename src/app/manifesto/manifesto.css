@@ -81,10 +81,17 @@
   100% { opacity: 1; transform: none; }
 }
 
-/* The photo keeps its own proportion (3:4): full width on phones, a column beside the text from tablets up,
-   so the runner and the shadow both stay in frame. */
+/* The photo keeps its own proportion (3:4), so the runner and the shadow both stay in frame.
+   Phones: full width under the intro. Desktop: the intro on the left, the photo on the right. */
 .ml-photo img { display: block; width: 100%; height: auto; background: #0b0c0e; }
-@media (min-width: 48rem) {
-  .ml-photo { max-width: 36rem; margin-left: 1.25rem; }
+@media (min-width: 64rem) {
+  .ml-manifesto__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: 3rem;
+    align-items: start;
+    padding-right: 1.25rem;
+  }
+  .ml-manifesto__intro .ml-photo { margin: 6rem 0 0; }
   .ml-photo figcaption { padding-inline: 0; }
 }

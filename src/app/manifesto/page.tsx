@@ -68,6 +68,7 @@ const PRINCIPLES = [
 export default function Manifesto() {
   return (
     <main className="w-full">
+      <div className="ml-manifesto__intro">
       <header className="ml-manifesto__head">
         <p className="ml-hero__eyebrow">Manifesto</p>
         <h1 className="ml-manifesto__title ml-motto">
@@ -113,6 +114,7 @@ export default function Manifesto() {
           <span>Miss. Train. Move.</span>
         </figcaption>
       </figure>
+      </div>
 
       <section aria-labelledby="believe">
         <h2 id="believe" className="ml-manifesto__label">What I believe</h2>
