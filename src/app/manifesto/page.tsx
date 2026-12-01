@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ChromeMacro } from "@/components/chrome-macro";
+import Image from "next/image";
+import runner from "../../../public/manifesto/runner.webp";
 import "@/components/speed-field.css"; // the figure and caption layout
 import "./manifesto.css";
 
@@ -68,7 +70,23 @@ export default function Manifesto() {
     <main className="w-full">
       <header className="ml-manifesto__head">
         <p className="ml-hero__eyebrow">Manifesto</p>
-        <h1 className="ml-manifesto__title">Miss. Train. Move.</h1>
+        <h1 className="ml-manifesto__title ml-motto">
+          <span className="sr-only">Miss. Train. Move.</span>
+          {/* Each word does its own move, in order: a shot that rattles out, one rep, a sprint that lands. */}
+          <span aria-hidden="true">
+            <span className="ml-motto__miss">Miss.</span>{" "}
+            <span className="ml-motto__train">
+              {"Train.".split("").map((c, i) => (
+                <span key={i} style={{ "--i": i } as CSSProperties}>
+                  {c}
+                </span>
+              ))}
+            </span>{" "}
+            <span className="ml-motto__move">
+              Move<span className="ml-motto__dot">.</span>
+            </span>
+          </span>
+        </h1>
         <div className="ml-manifesto__lede">
           <p>Ever since I was a kid, I have loved sport. Then I became a designer, and I kept asking myself how I could ever bring the two together.</p>
           <p>
@@ -82,10 +100,16 @@ export default function Manifesto() {
         </div>
       </header>
 
-      <figure className="ml-speed">
-        <ChromeMacro />
+      <figure className="ml-speed ml-photo">
+        <Image
+          src={runner}
+          alt="Seen from above, a runner blurred by speed, with a long shadow stretched across the ground."
+          sizes="(min-width: 48rem) 36rem, 100vw"
+          placeholder="blur"
+          priority
+        />
         <figcaption>
-          <span>Fig. 01 · Under the lights</span>
+          <span>Fig. 01 · Keep moving</span>
           <span>Miss. Train. Move.</span>
         </figcaption>
       </figure>

@@ -27,3 +27,64 @@
 @media (prefers-reduced-motion: reduce) {
   .ml-manifesto__lede p { animation: none; }
 }
+
+/* The motto. Each word does its own move, once, on load, in reading order:
+   MISS. flies in and rattles out like a shot off the rim,
+   TRAIN. does one rep, letter by letter,
+   MOVE. sprints in leaning forward and lands with the settle spring; its full stop lands last.
+   Transforms and opacity only, so nothing shifts the layout. Reduced motion: the words just sit there. */
+.ml-motto > span[aria-hidden] > span,
+.ml-motto__train > span,
+.ml-motto__dot { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ml-motto__miss {
+    animation: ml-motto-miss var(--ml-dur-flight) var(--ml-ease-out) 0.15s both;
+  }
+  .ml-motto__train > span {
+    animation: ml-motto-rep var(--ml-dur-travel) var(--ml-ease-settle) both;
+    animation-delay: calc(0.7s + var(--i) * 55ms);
+  }
+  .ml-motto__move {
+    transform-origin: 0 100%;
+    animation: ml-motto-sprint var(--ml-dur-travel) var(--ml-ease-settle) 1.15s both;
+  }
+  .ml-motto__dot {
+    animation: ml-motto-land var(--ml-dur-base) var(--ml-ease-kick) 1.6s both;
+  }
+}
+
+/* In, past the mark, back, a smaller miss the other way, still. */
+@keyframes ml-motto-miss {
+  0% { opacity: 0; transform: translateX(-0.4em) rotate(-2deg); }
+  40% { opacity: 1; transform: translateX(0.08em) rotate(1.5deg); }
+  58% { transform: translateX(-0.05em) rotate(-1deg); }
+  74% { transform: translateX(0.025em) rotate(0.4deg); }
+  88% { transform: translateX(-0.01em) rotate(0deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* Down into the rep, then up. The settle easing gives the small overshoot at the top. */
+@keyframes ml-motto-rep {
+  0% { opacity: 0; transform: translateY(0.35em) scaleY(0.9); }
+  100% { opacity: 1; transform: none; }
+}
+/* From the right, leaning into the run, straightening up as it arrives. */
+@keyframes ml-motto-sprint {
+  0% { opacity: 0; transform: translateX(0.6em) skewX(-14deg); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+/* The full stop drops like a ball and squashes on the line. */
+@keyframes ml-motto-land {
+  0% { opacity: 0; transform: translateY(-0.6em); }
+  70% { opacity: 1; transform: translateY(0) scale(1.15, 0.85); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* The photo keeps its own proportion (3:4): full width on phones, a column beside the text from tablets up,
+   so the runner and the shadow both stay in frame. */
+.ml-photo img { display: block; width: 100%; height: auto; background: #0b0c0e; }
+@media (min-width: 48rem) {
+  .ml-photo { max-width: 36rem; margin-left: 1.25rem; }
+  .ml-photo figcaption { padding-inline: 0; }
+}
