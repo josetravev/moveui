@@ -212,7 +212,8 @@ body {
 }
 .ml-side__head span { color: var(--ml-fg-muted); font-weight: 400; }
 .ml-side__head { margin-bottom: 0.2rem; }
-.ml-side__about { margin-bottom: 0.6rem; font-size: 0.75rem; line-height: 1.35; color: var(--ml-fg-muted); }
+/* Quieter than the piece names under it: a note, not a link. */
+.ml-side__about { margin-bottom: 0.6rem; font-size: 0.75rem; line-height: 1.35; color: var(--ml-fg-muted); opacity: 0.6; }
 
 /* Library groups: each opens with its name, count and a one-line explanation on a hairline. */
 .ml-group + .ml-group { margin-top: 4rem; }
