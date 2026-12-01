@@ -95,16 +95,16 @@
 }
 
 /* The photo keeps its own proportion (3:4), so the runner and the shadow both stay in frame.
-   Phones: full width under the intro. Desktop: the intro on the left, the photo on the right. */
+   Phones: full width under the intro. From 52rem: the intro on the left, the photo on the right. */
 .ml-photo img { display: block; width: 100%; height: auto; background: #0b0c0e; }
-@media (min-width: 64rem) {
+@media (min-width: 52rem) {
   .ml-manifesto__intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
     align-items: start;
     padding-right: 1.25rem;
   }
-  .ml-manifesto__intro .ml-photo { margin: 6rem 0 0; }
+  .ml-manifesto__intro .ml-photo { width: 100%; max-width: 30rem; justify-self: end; margin: 6rem 0 0; }
   .ml-photo figcaption { padding-inline: 0; }
 }
