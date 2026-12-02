@@ -122,6 +122,19 @@ ${tokenLines(/^\s*--ml-((?:dur|delay)[\w-]*|stagger|beat|wait):\s*([^;]+);/gm)}
 Easing:
 ${tokenLines(/^\s*--ml-(ease[\w-]*):\s*([^;]+);/gm)}
 
+## Check motion
+
+When the user asks you to check, review or audit their animations, go through every transition and animation you can find (CSS, inline styles, animation libraries) and test each one against the motion rules above:
+
+1. Hardcoded durations, easings or colours: replace them with the closest \`--ml-*\` token.
+2. Exits as slow as entrances, or exits that bounce: move them to \`--ml-dur-exit\` with \`--ml-ease-out\`.
+3. Width, height, top, left or margin animated: switch to transform and opacity, or grid rows for height.
+4. No \`prefers-reduced-motion\` fallback: add one that keeps the meaning (a fade, a swap or a still state).
+5. Hover-only or pointer-only motion: make sure the same thing works with keyboard and touch.
+6. A custom component that a Move UI piece already covers: suggest the piece.
+
+Report each finding as one line (what, where, the fix), fix the ones the user agrees to, and never remove a reduced-motion fallback.
+
 ## How to use each piece
 
 ${PIECES.map((p) => `### ${p.name}

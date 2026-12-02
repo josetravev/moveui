@@ -99,6 +99,13 @@ export default function Manifesto() {
             is built: in public, better after every miss.
           </p>
         </div>
+        <p className="ml-manifesto__sign">
+          <span className="ml-manifesto__name">José Trave Villalba</span>
+          <span>
+            Product designer ·{" "}
+            <a href="https://josetrave.design" target="_blank" rel="noopener" data-cut="off">josetrave.design</a>
+          </span>
+        </p>
       </header>
 
       <figure className="ml-speed ml-photo">

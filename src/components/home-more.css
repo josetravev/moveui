@@ -1,0 +1,85 @@
+/* Home, below the library: agents, why, questions. Editorial: 1px lines, uppercase labels, big type. */
+.ml-more { border-top: 1px solid var(--ml-line); }
+.ml-more > section { padding: clamp(4rem, 9vw, 7rem) 1.25rem; }
+.ml-more > section + section { border-top: 1px solid var(--ml-line); }
+
+.ml-more__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--ml-fg-muted); }
+.ml-more__title {
+  margin-top: 0.75rem;
+  font-size: clamp(2.25rem, 5.5vw, 4.75rem);
+  font-weight: 500;
+  line-height: var(--ml-leading-display);
+  letter-spacing: var(--ml-tracking-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ml-more__lede { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; line-height: 1.4; color: var(--ml-fg-muted); text-wrap: pretty; }
+
+/* Agents: copy on the left, the chat on the right */
+.ml-more__agents { display: grid; gap: 2.5rem; }
+.ml-more__intro { display: grid; align-content: start; gap: 0; }
+.ml-more__intro .ml-code { margin-top: 1.5rem; max-width: 34rem; }
+.ml-more__works { margin-top: 0.9rem; font-size: 0.75rem; text-transform: uppercase; color: var(--ml-fg-muted); }
+@media (min-width: 64rem) {
+  .ml-more__agents { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+  .ml-more__intro { position: sticky; top: 6rem; }
+}
+
+/* Why: one wide card, four small */
+.ml-more__why { text-align: center; }
+.ml-more__why .ml-more__title { margin-inline: auto; }
+.ml-stats {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+.ml-stats li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 11rem;
+  padding: 1.25rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface);
+}
+.ml-stats strong {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--ml-tracking-display);
+  margin-bottom: auto;
+}
+.ml-stats li { display: flex; flex-direction: column; }
+.ml-stats__big .ml-stats__bars { order: 1; }
+.ml-stats__big > span:not(.ml-stats__bars) { order: 2; }
+.ml-stats__big small { order: 3; }
+.ml-stats span { font-size: 0.9375rem; }
+.ml-stats small { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ml-fg-muted); }
+.ml-stats__big strong { font-size: clamp(3rem, 7vw, 5.5rem); }
+@media (min-width: 40rem) { .ml-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ml-stats__big { grid-column: 1 / -1; } }
+@media (min-width: 64rem) {
+  .ml-stats { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; }
+  .ml-stats__big { grid-column: 1; grid-row: 1 / span 2; }
+}
+
+/* Questions: title left, accordion right */
+.ml-more__faq { display: grid; gap: 2rem; }
+@media (min-width: 64rem) { .ml-more__faq { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
+.ml-more__faq .ml-accordion a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* One bar per piece, smallest to largest. The median one is in cobalt. */
+.ml-stats__bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 7rem;
+  margin: 1.25rem 0 0.5rem;
+  order: 0;
+}
+.ml-stats__bars i { flex: 1; min-height: 4%; border-radius: 1px; background: var(--ml-fg); opacity: 0.85; transform-origin: bottom; }
+.ml-stats__bars i:nth-child(14) { background: var(--ml-accent); opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ml-stats__bars i { animation: ml-bar-up var(--ml-dur-travel) var(--ml-ease-settle) both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+}
+@keyframes ml-bar-up { from { transform: scaleY(0); } }

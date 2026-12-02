@@ -110,6 +110,19 @@ Easing:
 - `--ml-ease-kick`: cubic-bezier(0.2, 0.9, 0.3, 1)
 - `--ml-ease-settle`: linear(0, 0.064, 0.211, 0.391, 0.569, 0.726, 0.851, 0.943, 1.004, 1.04, 1.057, 1.06, 1.055, 1.045, 1.035, 1.024, 1.015, 1.008, 1.003, 0.999, 0.997, 0.997, 0.996, 0.997, 0.997, 0.998, 0.999, 0.999, 1)
 
+## Check motion
+
+When the user asks you to check, review or audit their animations, go through every transition and animation you can find (CSS, inline styles, animation libraries) and test each one against the motion rules above:
+
+1. Hardcoded durations, easings or colours: replace them with the closest `--ml-*` token.
+2. Exits as slow as entrances, or exits that bounce: move them to `--ml-dur-exit` with `--ml-ease-out`.
+3. Width, height, top, left or margin animated: switch to transform and opacity, or grid rows for height.
+4. No `prefers-reduced-motion` fallback: add one that keeps the meaning (a fade, a swap or a still state).
+5. Hover-only or pointer-only motion: make sure the same thing works with keyboard and touch.
+6. A custom component that a Move UI piece already covers: suggest the piece.
+
+Report each finding as one line (what, where, the fix), fix the ones the user agrees to, and never remove a reduced-motion fallback.
+
 ## How to use each piece
 
 ### Press

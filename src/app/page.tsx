@@ -4,6 +4,7 @@ import { Hero } from "@/components/hero";
 import { PLAYBOOK, NEXT, GROUPS } from "@/content/playbook";
 import { PIECES } from "@/content/pieces";
 import { PREVIEWS } from "@/content/previews";
+import { HomeMore } from "@/components/home-more";
 
 const items = PIECES;
 
@@ -91,6 +92,8 @@ export default function Home() {
         )}
       </section>
       </div>
+
+      <HomeMore />
     </main>
   );
 }

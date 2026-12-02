@@ -1,0 +1,142 @@
+/* Agent play: a scripted chat in a window. Each beat fades and lifts in; the result lands with the settle
+   spring. Transforms and opacity only. Reduced motion: everything is already there. */
+.ml-agent { display: grid; gap: 1.25rem; justify-items: center; }
+.ml-agent__tabs { max-width: 100%; overflow-x: auto; }
+
+.ml-agent__window {
+  width: 100%;
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  background: var(--ml-bg);
+  text-align: left;
+}
+.ml-agent__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--ml-line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  color: var(--ml-fg-muted);
+}
+.ml-agent__bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ml-surface-2); }
+.ml-agent__bar span { margin-left: auto; }
+
+.ml-agent__chat { display: grid; gap: 1.1rem; padding: 1.25rem; min-height: 30rem; align-content: start; }
+
+.ml-agent__ask {
+  justify-self: end;
+  max-width: 85%;
+  display: grid;
+  gap: 0.3rem;
+  justify-items: end;
+  font-size: 0.9375rem;
+}
+.ml-agent__ask span,
+.ml-agent__who {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ml-fg-muted);
+}
+
+.ml-agent__answer { display: grid; gap: 0.5rem; }
+.ml-agent__who { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ml-agent__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-fg);
+  color: var(--ml-bg);
+  font-style: italic;
+  font-size: 0.625rem;
+}
+.ml-agent__reply { max-width: 40rem; font-size: 0.9375rem; line-height: 1.45; }
+.ml-agent__used {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ml-fg-muted);
+}
+.ml-agent__used code {
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface);
+  font-size: 0.6875rem;
+  color: var(--ml-fg);
+}
+
+.ml-agent__result {
+  display: grid;
+  place-items: center;
+  min-height: 17rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-surface);
+  overflow: hidden;
+}
+
+/* The question bubble */
+.ml-agent__ask {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-fg);
+  color: var(--ml-bg);
+}
+.ml-agent__ask span { color: color-mix(in oklch, var(--ml-bg) 60%, var(--ml-fg)); }
+
+/* Beats */
+.ml-agent__ask,
+.ml-agent__answer,
+.ml-agent__used,
+.ml-agent__result {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity var(--ml-dur-base) var(--ml-ease-out), transform var(--ml-dur-base) var(--ml-ease-out);
+}
+.ml-agent__result { transform: translateY(1.5rem); transition-timing-function: var(--ml-ease-out), var(--ml-ease-settle); transition-duration: var(--ml-dur-base), var(--ml-dur-travel); }
+[data-on].ml-agent__ask,
+[data-on].ml-agent__answer,
+[data-on].ml-agent__used,
+[data-on].ml-agent__result { opacity: 1; transform: none; }
+
+/* The reply arrives word by word, like an agent writing. */
+.ml-agent__reply span { animation: ml-agent-word var(--ml-dur-quick) var(--ml-ease-out) both; animation-delay: calc(var(--i) * 28ms); }
+@keyframes ml-agent-word { from { opacity: 0; } }
+
+/* Check motion: one fix per row, ticked in turn */
+.ml-agent__fixes { display: grid; gap: 0.5rem; width: min(30rem, 90%); padding: 1.5rem 0; }
+.ml-agent__fixes li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  row-gap: 0.15rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--ml-radius);
+  background: var(--ml-bg);
+  font-size: 0.875rem;
+  animation: ml-agent-fix var(--ml-dur-base) var(--ml-ease-out) both;
+  animation-delay: calc(var(--i) * 140ms + 150ms);
+}
+.ml-agent__fixes code { grid-column: 2; font-size: 0.6875rem; color: var(--ml-fg-muted); }
+.ml-agent__tick {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--ml-accent);
+  color: var(--ml-accent-fg);
+}
+@keyframes ml-agent-fix { from { opacity: 0; transform: translateX(-0.5rem); } }
+.ml-agent__result:not([data-on]) .ml-agent__fixes li { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-agent__ask, .ml-agent__answer, .ml-agent__used, .ml-agent__result { transition: none; }
+  .ml-agent__reply span, .ml-agent__fixes li { animation: none; }
+}
