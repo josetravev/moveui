@@ -249,6 +249,8 @@ body {
 
 /* Manifesto: editorial, big caps statements, numbered rules on hairlines */
 .ml-manifesto__head { padding: 6rem 1.25rem 4rem; max-width: 80rem; }
+/* Phones: less air above the eyebrow and between the signature and the photo. */
+@media (max-width: 51.99rem) { .ml-manifesto__head { padding: 3.5rem 1.25rem 2rem; } }
 .ml-manifesto__head .ml-hero__eyebrow { color: var(--ml-fg-muted); }
 .ml-manifesto__title {
   font-size: clamp(2.75rem, 7.5vw, 7rem);
